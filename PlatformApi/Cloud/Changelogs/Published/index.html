@@ -74,6 +74,105 @@
   <main><div class="wrap">
       <section class="year" id="year-2026">
         
+        <article class="entry" id="entry-2026-12-02">
+          <details open class="entry-d">
+            <summary><h3><a href="#entry-2026-12-02">02-Dec-2026</a></h3></summary>
+            <details open class="sect-d"><summary><h4>🔴 Breaking Changes (1)</h4></summary>
+<details open class="ctx-d"><summary><h5>Supply</h5></summary>
+<details open class="kind-d"><summary><h6>Input / Payload</h6></summary>
+<ul>
+<li><span class="br">−</span> <span>Input field <code>status</code> was removed from input object type <code>SupEvalKitSearchFilterInput</code></span></li>
+</ul>
+<hr>
+</details></details></details><details open class="sect-d"><summary><h4>⚠️ Dangerous Changes (4)</h4></summary>
+<details open class="ctx-d"><summary><h5>Renesas (preview)</h5></summary>
+<details open class="kind-d"><summary><h6>Input / Payload</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Input field <code>statuses</code> of type <code>[SupEvalKitStatus!]</code> with default value &#39;[ <code>ACTIVE</code> ]&#39; was added to input object type <code>SupSoftwareProjectCompatibleEvalKitFilterInput</code></span></li>
+</ul>
+</details></details><details open class="ctx-d"><summary><h5>Supply</h5></summary>
+<details open class="kind-d"><summary><h6>Input / Payload</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Input field <code>statuses</code> of type <code>[SupEvalKitStatus!]</code> with default value &#39;[ <code>ACTIVE</code> ]&#39; was added to input object type <code>SupEvalKitByRefDesignFilterInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>statuses</code> of type <code>[SupEvalKitStatus!]</code> with default value &#39;[ <code>ACTIVE</code> ]&#39; was added to input object type <code>SupEvalKitFilterInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>statuses</code> of type <code>[SupEvalKitStatus!]</code> with default value &#39;[ <code>ACTIVE</code> ]&#39; was added to input object type <code>SupEvalKitSearchFilterInput</code></span></li>
+</ul>
+<hr>
+</details></details></details><details open class="sect-d"><summary><h4>✅ Non-Breaking Changes (55)</h4></summary>
+<details open class="ctx-d"><summary><h5>Supply</h5></summary>
+<details open class="kind-d"><summary><h6>🔍 Query</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Field <code>supEvalKitTaskStatuses</code> was added to object type <code>Query</code></span></li>
+<li><span class="ba">+</span> <span>Argument <code>taskIds: [String!]!</code> added to <code>Query.supEvalKitTaskStatuses</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>authorize</code> was added to <code>Query.supEvalKitTaskStatuses</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>✏️ Mutation</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Field <code>supEvalKitUpsertCompatibleEvalKitProjectSources</code> was added to object type <code>Mutation</code></span></li>
+<li><span class="ba">+</span> <span>Argument <code>input: SupEvalKitUpsertCompatibleEvalKitProjectSourcesInput!</code> added to <code>Mutation.supEvalKitUpsertCompatibleEvalKitProjectSources</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Types</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Type <code>SupEvalKitTaskStatusPayload</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>SupEvalKitTaskStatusPayload</code> has description <code>The status of a task, for example the artifact generation of a project source.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>SupEvalKitUpsertCompatibleEvalKitProjectSourcesPayload</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>SupEvalKitUpsertCompatibleEvalKitProjectSourcesPayload</code> has description <code>Payload returned after inserting or updating project sources.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>SupEvalKitUpsertedCompatibleEvalKitProjectSource</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>SupEvalKitUpsertedCompatibleEvalKitProjectSource</code> has description <code>The result of one inserted or updated project source.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>SupEvalKitUpsertCompatibleEvalKitProjectSourcesError</code> was added</span></li>
+<li><span class="ba">+</span> <span>Member <code>SupEvalKitOperationFailedError</code> was added to Union type <code>SupEvalKitUpsertCompatibleEvalKitProjectSourcesError</code></span></li>
+<li><span class="ba">+</span> <span>Member <code>SupEvalKitNotFoundError</code> was added to Union type <code>SupEvalKitUpsertCompatibleEvalKitProjectSourcesError</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>SupEvalKitUpsertCompatibleEvalKitProjectSourceInput</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>SupEvalKitUpsertCompatibleEvalKitProjectSourceInput</code> has description <code>A project source to insert or update.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>SupEvalKitUpsertCompatibleEvalKitProjectSourcesInput</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>SupEvalKitUpsertCompatibleEvalKitProjectSourcesInput</code> has description <code>Input for inserting or updating project sources of a software project compatible evaluation kit.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>SupEvalKitUpsertProjectSourceFileInput</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>SupEvalKitUpsertProjectSourceFileInput</code> has description <code>The zip file of a project source and, optionally, the file service region that holds it.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>SupEvalKitTaskStatus</code> was added</span></li>
+<li><span class="ba">+</span> <span>Enum value <code>ABORTED</code> was added to enum <code>SupEvalKitTaskStatus</code></span></li>
+<li><span class="ba">+</span> <span>Enum value <code>COMPLETED</code> was added to enum <code>SupEvalKitTaskStatus</code></span></li>
+<li><span class="ba">+</span> <span>Enum value <code>ERROR</code> was added to enum <code>SupEvalKitTaskStatus</code></span></li>
+<li><span class="ba">+</span> <span>Enum value <code>PARTIAL_SUCCESS</code> was added to enum <code>SupEvalKitTaskStatus</code></span></li>
+<li><span class="ba">+</span> <span>Enum value <code>PENDING</code> was added to enum <code>SupEvalKitTaskStatus</code></span></li>
+<li><span class="ba">+</span> <span>Enum value <code>PROCESSING</code> was added to enum <code>SupEvalKitTaskStatus</code></span></li>
+<li><span class="ba">+</span> <span>Enum value <code>UNKNOWN</code> was added to enum <code>SupEvalKitTaskStatus</code></span></li>
+<li><span class="ba">+</span> <span>Enum value <code>WARNING</code> was added to enum <code>SupEvalKitTaskStatus</code></span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>SupEvalKitTaskStatus</code> has description <code>The status of a task.</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Fields</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Field <code>createdAt</code> was added to object type <code>SupEvalKitTaskStatusPayload</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>id</code> was added to object type <code>SupEvalKitTaskStatusPayload</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>status</code> was added to object type <code>SupEvalKitTaskStatusPayload</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>updatedAt</code> was added to object type <code>SupEvalKitTaskStatusPayload</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>errors</code> was added to object type <code>SupEvalKitUpsertCompatibleEvalKitProjectSourcesPayload</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>projectSources</code> was added to object type <code>SupEvalKitUpsertCompatibleEvalKitProjectSourcesPayload</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>success</code> was added to object type <code>SupEvalKitUpsertCompatibleEvalKitProjectSourcesPayload</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>projectSourceId</code> was added to object type <code>SupEvalKitUpsertedCompatibleEvalKitProjectSource</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>reference</code> was added to object type <code>SupEvalKitUpsertedCompatibleEvalKitProjectSource</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>taskId</code> was added to object type <code>SupEvalKitUpsertedCompatibleEvalKitProjectSource</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Input / Payload</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Input field <code>artifactVersion</code> of type <code>String!</code> was added to input object type <code>SupEvalKitUpsertCompatibleEvalKitProjectSourceInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>family</code> of type <code>SupSoftwareProjectEvalKitProjectSourceDeviceFamily!</code> was added to input object type <code>SupEvalKitUpsertCompatibleEvalKitProjectSourceInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>framework</code> of type <code>SupSoftwareProjectEvalKitProjectSourceFramework!</code> was added to input object type <code>SupEvalKitUpsertCompatibleEvalKitProjectSourceInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>reference</code> of type <code>String</code> was added to input object type <code>SupEvalKitUpsertCompatibleEvalKitProjectSourceInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>sourceFile</code> of type <code>SupEvalKitUpsertProjectSourceFileInput!</code> was added to input object type <code>SupEvalKitUpsertCompatibleEvalKitProjectSourceInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>toolchain</code> of type <code>String!</code> was added to input object type <code>SupEvalKitUpsertCompatibleEvalKitProjectSourceInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>toolchainVersion</code> of type <code>String!</code> was added to input object type <code>SupEvalKitUpsertCompatibleEvalKitProjectSourceInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>type</code> of type <code>SupSoftwareProjectEvalKitProjectSourceType!</code> was added to input object type <code>SupEvalKitUpsertCompatibleEvalKitProjectSourceInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>evalKitId</code> of type <code>ID!</code> was added to input object type <code>SupEvalKitUpsertCompatibleEvalKitProjectSourcesInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>projectSources</code> of type <code>[SupEvalKitUpsertCompatibleEvalKitProjectSourceInput!]!</code> was added to input object type <code>SupEvalKitUpsertCompatibleEvalKitProjectSourcesInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>softwareProjectId</code> of type <code>ID!</code> was added to input object type <code>SupEvalKitUpsertCompatibleEvalKitProjectSourcesInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>fileId</code> of type <code>String!</code> was added to input object type <code>SupEvalKitUpsertProjectSourceFileInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>fileName</code> of type <code>String!</code> was added to input object type <code>SupEvalKitUpsertProjectSourceFileInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>fileServiceRegion</code> of type <code>String</code> was added to input object type <code>SupEvalKitUpsertProjectSourceFileInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>fileType</code> of type <code>String!</code> was added to input object type <code>SupEvalKitUpsertProjectSourceFileInput</code></span></li>
+</ul>
+</details></details></details>
+          </details>
+        </article>
         <article class="entry" id="entry-2026-12-01">
           <details open class="entry-d">
             <summary><h3><a href="#entry-2026-12-01">01-Dec-2026</a></h3></summary>
