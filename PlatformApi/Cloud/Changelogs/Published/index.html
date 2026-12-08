@@ -74,6 +74,110 @@
   <main><div class="wrap">
       <section class="year" id="year-2026">
         
+        <article class="entry" id="entry-2026-12-08">
+          <details open class="entry-d">
+            <summary><h3><a href="#entry-2026-12-08">08-Dec-2026</a></h3></summary>
+            <details open class="sect-d"><summary><h4>⚠️ Dangerous Changes (7)</h4></summary>
+<details open class="ctx-d"><summary><h5>Design</h5></summary>
+<details open class="kind-d"><summary><h6>🔍 Query</h6></summary>
+<ul>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was removed from field <code>Query.design</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Fields</h6></summary>
+<ul>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to <code>DesignQueries.designData</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to <code>DesignQueries.latestGeneration</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to <code>DesignQueries.preview</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to <code>DesignQueries.ruleCheck</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to <code>DesignQueries.ruleCheckExecution</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was removed from object <code>DesignQueries</code></span></li>
+</ul>
+<hr>
+</details></details></details><details open class="sect-d"><summary><h4>✅ Non-Breaking Changes (58)</h4></summary>
+<details open class="ctx-d"><summary><h5>Design</h5></summary>
+<details open class="kind-d"><summary><h6>✏️ Mutation</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Field <code>designRuleCheckScriptGenerationExecute</code> was added to object type <code>Mutation</code></span></li>
+<li><span class="ba">+</span> <span>Argument <code>input: DesignRuleCheckScriptGenerationExecuteInput!</code> added to <code>Mutation.designRuleCheckScriptGenerationExecute</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Types</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Type <code>DesignRuleCheckScriptGenerationMutationError</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignRuleCheckScriptGenerationMutationError</code> has description <code>An error that a mutation reports in its payload.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignRuleCheckScriptGeneration</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignRuleCheckScriptGeneration</code> has description <code>A request to write a script from a natural language description, with its outcome.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignRuleCheckScriptGenerationError</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignRuleCheckScriptGenerationError</code> has description <code>The reason a script generation failed.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignRuleCheckScriptGenerationExecutePayload</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignRuleCheckScriptGenerationExecutePayload</code> has description <code>The result of requesting a script generation.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignRuleCheckScriptGenerationFeatureDisabledError</code> was added</span></li>
+<li><span class="bc">Δ</span> <span><code>DesignRuleCheckScriptGenerationFeatureDisabledError</code> object implements <code>DesignRuleCheckScriptGenerationMutationError</code> interface</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignRuleCheckScriptGenerationFeatureDisabledError</code> has description <code>The feature is not available for the workspace, for example because it is not licensed.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignRuleCheckScriptGenerationInvalidPromptError</code> was added</span></li>
+<li><span class="bc">Δ</span> <span><code>DesignRuleCheckScriptGenerationInvalidPromptError</code> object implements <code>DesignRuleCheckScriptGenerationMutationError</code> interface</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignRuleCheckScriptGenerationInvalidPromptError</code> has description <code>The prompt is missing or does not meet the requirements.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignRuleCheckScriptGenerationInvalidScriptKindError</code> was added</span></li>
+<li><span class="bc">Δ</span> <span><code>DesignRuleCheckScriptGenerationInvalidScriptKindError</code> object implements <code>DesignRuleCheckScriptGenerationMutationError</code> interface</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignRuleCheckScriptGenerationInvalidScriptKindError</code> has description <code>The script kind is not one of the kinds the service writes scripts of.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignRuleCheckScriptGenerationQueries</code> was added</span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignRuleCheckScriptGenerationExecuteError</code> was added</span></li>
+<li><span class="ba">+</span> <span>Member <code>DesignRuleCheckScriptGenerationFeatureDisabledError</code> was added to Union type <code>DesignRuleCheckScriptGenerationExecuteError</code></span></li>
+<li><span class="ba">+</span> <span>Member <code>DesignRuleCheckScriptGenerationInvalidPromptError</code> was added to Union type <code>DesignRuleCheckScriptGenerationExecuteError</code></span></li>
+<li><span class="ba">+</span> <span>Member <code>DesignRuleCheckScriptGenerationInvalidScriptKindError</code> was added to Union type <code>DesignRuleCheckScriptGenerationExecuteError</code></span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignRuleCheckScriptGenerationExecuteError</code> has description <code>Why a script generation was not started.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignRuleCheckScriptGenerationExecuteInput</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignRuleCheckScriptGenerationExecuteInput</code> has description <code>Describes the script to write.</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Arguments</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Argument <code>generationId: String!</code> added to <code>DesignRuleCheckScriptGenerationQueries.byGenerationId</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Fields</h6></summary>
+<ul>
+<li><span class="bc">Δ</span> <span>Field <code>code</code> was added to interface <code>DesignRuleCheckScriptGenerationMutationError</code></span></li>
+<li><span class="bc">Δ</span> <span>Field <code>message</code> was added to interface <code>DesignRuleCheckScriptGenerationMutationError</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>createdAt</code> was added to object type <code>DesignRuleCheckScriptGeneration</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>error</code> was added to object type <code>DesignRuleCheckScriptGeneration</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>generationId</code> was added to object type <code>DesignRuleCheckScriptGeneration</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>script</code> was added to object type <code>DesignRuleCheckScriptGeneration</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>scriptKind</code> was added to object type <code>DesignRuleCheckScriptGeneration</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>startedByUserId</code> was added to object type <code>DesignRuleCheckScriptGeneration</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>status</code> was added to object type <code>DesignRuleCheckScriptGeneration</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>code</code> was added to object type <code>DesignRuleCheckScriptGenerationError</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>message</code> was added to object type <code>DesignRuleCheckScriptGenerationError</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>errors</code> was added to object type <code>DesignRuleCheckScriptGenerationExecutePayload</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>ruleCheckScriptGeneration</code> was added to object type <code>DesignRuleCheckScriptGenerationExecutePayload</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>code</code> was added to object type <code>DesignRuleCheckScriptGenerationFeatureDisabledError</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>message</code> was added to object type <code>DesignRuleCheckScriptGenerationFeatureDisabledError</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>code</code> was added to object type <code>DesignRuleCheckScriptGenerationInvalidPromptError</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>message</code> was added to object type <code>DesignRuleCheckScriptGenerationInvalidPromptError</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>code</code> was added to object type <code>DesignRuleCheckScriptGenerationInvalidScriptKindError</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>message</code> was added to object type <code>DesignRuleCheckScriptGenerationInvalidScriptKindError</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>byGenerationId</code> was added to object type <code>DesignRuleCheckScriptGenerationQueries</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>authorize</code> was added to object <code>DesignRuleCheckScriptGenerationQueries</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>ruleCheckScriptGeneration</code> was added to object type <code>DesignQueries</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Input / Payload</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Input field <code>prompt</code> of type <code>String!</code> was added to input object type <code>DesignRuleCheckScriptGenerationExecuteInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>scriptKind</code> of type <code>String!</code> was added to input object type <code>DesignRuleCheckScriptGenerationExecuteInput</code></span></li>
+</ul>
+</details></details><details open class="ctx-d"><summary><h5>Platform</h5></summary>
+<details open class="kind-d"><summary><h6>Types</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Type <code>DesWorkspaceUserTag</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesWorkspaceUserTag</code> has description <code>A tag describing the kind of user (e.g. guest, digital).</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Fields</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Field <code>hrid</code> was added to object type <code>DesWorkspaceUserTag</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>name</code> was added to object type <code>DesWorkspaceUserTag</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>isDigitalUser</code> was added to object type <code>DesWorkspaceUser</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>tags</code> was added to object type <code>DesWorkspaceUser</code></span></li>
+</ul>
+</details></details></details>
+          </details>
+        </article>
         <article class="entry" id="entry-2026-12-03">
           <details open class="entry-d">
             <summary><h3><a href="#entry-2026-12-03">03-Dec-2026</a></h3></summary>
