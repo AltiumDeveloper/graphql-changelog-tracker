@@ -1,0 +1,506 @@
+# gateway-changelog-09-Dec-2026
+
+## ✅ Non-Breaking Changes (481)
+
+### Common
+
+#### 🔍 Query
+
+- Field 'ota' was added to object type 'Query'
+- Directive 'authorize' was added to 'Query.ota'
+
+#### ✏️ Mutation
+
+- Field 'otaDeploymentCancel' was added to object type 'Mutation'
+- Argument 'input: OtaDeploymentCancelInput!' added to 'Mutation.otaDeploymentCancel'
+- Directive 'authorize' was added to 'Mutation.otaDeploymentCancel'
+- Field 'otaDeploymentCreateForDevice' was added to object type 'Mutation'
+- Argument 'input: OtaDeploymentCreateForDeviceInput!' added to 'Mutation.otaDeploymentCreateForDevice'
+- Directive 'authorize' was added to 'Mutation.otaDeploymentCreateForDevice'
+- Field 'otaDeploymentCreateForFleet' was added to object type 'Mutation'
+- Argument 'input: OtaDeploymentCreateForFleetInput!' added to 'Mutation.otaDeploymentCreateForFleet'
+- Directive 'authorize' was added to 'Mutation.otaDeploymentCreateForFleet'
+- Field 'otaDeviceDelete' was added to object type 'Mutation'
+- Argument 'input: OtaDeviceDeleteInput!' added to 'Mutation.otaDeviceDelete'
+- Directive 'authorize' was added to 'Mutation.otaDeviceDelete'
+- Field 'otaFleetAddDevices' was added to object type 'Mutation'
+- Argument 'input: OtaFleetAddDevicesInput!' added to 'Mutation.otaFleetAddDevices'
+- Directive 'authorize' was added to 'Mutation.otaFleetAddDevices'
+- Field 'otaFleetCreate' was added to object type 'Mutation'
+- Argument 'input: OtaFleetCreateInput!' added to 'Mutation.otaFleetCreate'
+- Directive 'authorize' was added to 'Mutation.otaFleetCreate'
+- Field 'otaFleetDelete' was added to object type 'Mutation'
+- Argument 'input: OtaFleetDeleteInput!' added to 'Mutation.otaFleetDelete'
+- Directive 'authorize' was added to 'Mutation.otaFleetDelete'
+- Field 'otaFleetRemoveDevices' was added to object type 'Mutation'
+- Argument 'input: OtaFleetRemoveDevicesInput!' added to 'Mutation.otaFleetRemoveDevices'
+- Directive 'authorize' was added to 'Mutation.otaFleetRemoveDevices'
+- Field 'otaFleetUpdate' was added to object type 'Mutation'
+- Argument 'input: OtaFleetUpdateInput!' added to 'Mutation.otaFleetUpdate'
+- Directive 'authorize' was added to 'Mutation.otaFleetUpdate'
+- Field 'otaPackageCreate' was added to object type 'Mutation'
+- Argument 'input: OtaPackageCreateInput!' added to 'Mutation.otaPackageCreate'
+- Directive 'authorize' was added to 'Mutation.otaPackageCreate'
+- Field 'otaPackageDelete' was added to object type 'Mutation'
+- Argument 'input: OtaPackageDeleteInput!' added to 'Mutation.otaPackageDelete'
+- Directive 'authorize' was added to 'Mutation.otaPackageDelete'
+- Field 'otaProvisioningTokenCreate' was added to object type 'Mutation'
+- Directive 'authorize' was added to 'Mutation.otaProvisioningTokenCreate'
+
+#### Types
+
+- Type 'OtaAlreadyExistsError' was added
+- 'OtaAlreadyExistsError' object implements 'Error' interface
+- Object type 'OtaAlreadyExistsError' has description 'An error that occurs when an OTA resource with the same unique key already exists.'
+- Type 'OtaDeployment' was added
+- Object type 'OtaDeployment' has description 'An OTA update request that assigns packages to the ECUs of a single device or of all devices in a fleet. Each target device reports its outcome as a separate deployment result.'
+- Type 'OtaDeploymentAssignment' was added
+- Object type 'OtaDeploymentAssignment' has description 'A package assigned to the ECUs with a given hardware identifier.'
+- Type 'OtaDeploymentCancelPayload' was added
+- Object type 'OtaDeploymentCancelPayload' has description 'The result of cancelling an OTA deployment.'
+- Type 'OtaDeploymentConnection' was added
+- Object type 'OtaDeploymentConnection' has description 'A connection to a list of OTA deployments.'
+- Type 'OtaDeploymentCreateForDevicePayload' was added
+- Object type 'OtaDeploymentCreateForDevicePayload' has description 'The result of creating an OTA deployment for a single device.'
+- Type 'OtaDeploymentCreateForFleetPayload' was added
+- Object type 'OtaDeploymentCreateForFleetPayload' has description 'The result of creating an OTA deployment for a fleet.'
+- Type 'OtaDeploymentEdge' was added
+- Object type 'OtaDeploymentEdge' has description 'An edge in a connection of OTA deployments.'
+- Type 'OtaDeploymentNotCancellableError' was added
+- 'OtaDeploymentNotCancellableError' object implements 'Error' interface
+- Object type 'OtaDeploymentNotCancellableError' has description 'An error that occurs when a deployment has already been received by the device and cannot be cancelled.'
+- Type 'OtaDeploymentQueries' was added
+- Object type 'OtaDeploymentQueries' has description 'Queries for OTA deployments.'
+- Type 'OtaDeploymentResult' was added
+- Object type 'OtaDeploymentResult' has description 'The outcome of an OTA deployment on one target device. It is updated from the reports of the device as the update progresses.'
+- Type 'OtaDeploymentResultConnection' was added
+- Object type 'OtaDeploymentResultConnection' has description 'A connection to a list of OTA deployment results.'
+- Type 'OtaDeploymentResultEdge' was added
+- Object type 'OtaDeploymentResultEdge' has description 'An edge in a connection of OTA deployment results.'
+- Type 'OtaDeploymentResultQueries' was added
+- Object type 'OtaDeploymentResultQueries' has description 'Queries for OTA deployment results.'
+- Type 'OtaDevice' was added
+- Object type 'OtaDevice' has description 'A physical unit registered for OTA updates, consisting of one primary ECU and optional secondary ECUs.'
+- Type 'OtaDeviceConnection' was added
+- Object type 'OtaDeviceConnection' has description 'A connection to a list of OTA devices.'
+- Type 'OtaDeviceDeletePayload' was added
+- Object type 'OtaDeviceDeletePayload' has description 'The result of deleting an OTA device.'
+- Type 'OtaDeviceEdge' was added
+- Object type 'OtaDeviceEdge' has description 'An edge in a connection of OTA devices.'
+- Type 'OtaDeviceMetrics' was added
+- Object type 'OtaDeviceMetrics' has description '**Experimental** The metric series reported by one OTA device.'
+- Type 'OtaDeviceQueries' was added
+- Object type 'OtaDeviceQueries' has description 'Queries for OTA devices.'
+- Type 'OtaFleet' was added
+- Object type 'OtaFleet' has description 'A named group of OTA devices managed and updated together.'
+- Type 'OtaFleetAddDevicesPayload' was added
+- Object type 'OtaFleetAddDevicesPayload' has description 'The result of adding devices to an OTA fleet.'
+- Type 'OtaFleetConnection' was added
+- Object type 'OtaFleetConnection' has description 'A connection to a list of OTA fleets.'
+- Type 'OtaFleetCreatePayload' was added
+- Object type 'OtaFleetCreatePayload' has description 'The result of creating an OTA fleet.'
+- Type 'OtaFleetDeletePayload' was added
+- Object type 'OtaFleetDeletePayload' has description 'The result of deleting an OTA fleet.'
+- Type 'OtaFleetEdge' was added
+- Object type 'OtaFleetEdge' has description 'An edge in a connection of OTA fleets.'
+- Type 'OtaFleetQueries' was added
+- Object type 'OtaFleetQueries' has description 'Queries for OTA fleets.'
+- Type 'OtaFleetRemoveDevicesPayload' was added
+- Object type 'OtaFleetRemoveDevicesPayload' has description 'The result of removing devices from an OTA fleet.'
+- Type 'OtaFleetUpdatePayload' was added
+- Object type 'OtaFleetUpdatePayload' has description 'The result of updating an OTA fleet.'
+- Type 'OtaIncompatibleHardwareError' was added
+- 'OtaIncompatibleHardwareError' object implements 'Error' interface
+- Object type 'OtaIncompatibleHardwareError' has description 'An error that occurs when a package is not compatible with the target hardware.'
+- Type 'OtaMetricDataPoint' was added
+- Object type 'OtaMetricDataPoint' has description '**Experimental** The value of a metric at a point in time.'
+- Type 'OtaMetricSeries' was added
+- Object type 'OtaMetricSeries' has description '**Experimental** The time series of one metric reported by an OTA device, with the values in each time bucket aggregated by one method.'
+- Type 'OtaMetricsQueries' was added
+- Object type 'OtaMetricsQueries' has description '**Experimental** Queries for the metrics reported by OTA devices.'
+- Type 'OtaNotFoundError' was added
+- 'OtaNotFoundError' object implements 'Error' interface
+- Object type 'OtaNotFoundError' has description 'An error that occurs when a referenced OTA resource does not exist.'
+- Type 'OtaPackage' was added
+- Object type 'OtaPackage' has description 'One version of a software package registered for OTA deployment. Packages sharing a name are versions of the same package.'
+- Type 'OtaPackageConnection' was added
+- Object type 'OtaPackageConnection' has description 'A connection to a list of OTA packages.'
+- Type 'OtaPackageCreatePayload' was added
+- Object type 'OtaPackageCreatePayload' has description 'The result of registering an OTA package.'
+- Type 'OtaPackageDeletePayload' was added
+- Object type 'OtaPackageDeletePayload' has description 'The result of deleting an OTA package.'
+- Type 'OtaPackageEdge' was added
+- Object type 'OtaPackageEdge' has description 'An edge in a connection of OTA packages.'
+- Type 'OtaPackageHash' was added
+- Object type 'OtaPackageHash' has description 'A checksum of an OTA package binary, used for Uptane target metadata.'
+- Type 'OtaPackageQueries' was added
+- Object type 'OtaPackageQueries' has description 'Queries for OTA packages.'
+- Type 'OtaProvisioningToken' was added
+- Object type 'OtaProvisioningToken' has description 'A short-lived token and the endpoints a device uses to register itself.'
+- Type 'OtaProvisioningTokenCreatePayload' was added
+- Object type 'OtaProvisioningTokenCreatePayload' has description 'The result of creating an OTA provisioning token.'
+- Type 'OtaQueries' was added
+- Object type 'OtaQueries' has description 'OTA queries grouped by entity.'
+- Type 'OtaValidationError' was added
+- 'OtaValidationError' object implements 'Error' interface
+- Object type 'OtaValidationError' has description 'An error that occurs when an OTA input fails validation.'
+- Type 'OtaVersionDowngradeError' was added
+- 'OtaVersionDowngradeError' object implements 'Error' interface
+- Object type 'OtaVersionDowngradeError' has description 'No longer returned; kept for schema compatibility.'
+- Type 'OtaDeploymentCancelError' was added
+- Member 'OtaNotFoundError' was added to Union type 'OtaDeploymentCancelError'
+- Member 'OtaDeploymentNotCancellableError' was added to Union type 'OtaDeploymentCancelError'
+- Object type 'OtaDeploymentCancelError' has description 'Errors that may occur when cancelling an OTA deployment.'
+- Type 'OtaDeploymentCreateForDeviceError' was added
+- Member 'OtaNotFoundError' was added to Union type 'OtaDeploymentCreateForDeviceError'
+- Member 'OtaValidationError' was added to Union type 'OtaDeploymentCreateForDeviceError'
+- Member 'OtaVersionDowngradeError' was added to Union type 'OtaDeploymentCreateForDeviceError'
+- Member 'OtaIncompatibleHardwareError' was added to Union type 'OtaDeploymentCreateForDeviceError'
+- Object type 'OtaDeploymentCreateForDeviceError' has description 'Errors that may occur when creating an OTA deployment for a single device.'
+- Type 'OtaDeploymentCreateForFleetError' was added
+- Member 'OtaNotFoundError' was added to Union type 'OtaDeploymentCreateForFleetError'
+- Member 'OtaValidationError' was added to Union type 'OtaDeploymentCreateForFleetError'
+- Member 'OtaIncompatibleHardwareError' was added to Union type 'OtaDeploymentCreateForFleetError'
+- Object type 'OtaDeploymentCreateForFleetError' has description 'Errors that may occur when creating an OTA deployment for a fleet.'
+- Type 'OtaDeviceDeleteError' was added
+- Member 'OtaNotFoundError' was added to Union type 'OtaDeviceDeleteError'
+- Object type 'OtaDeviceDeleteError' has description 'Errors that may occur when deleting an OTA device.'
+- Type 'OtaFleetAddDevicesError' was added
+- Member 'OtaNotFoundError' was added to Union type 'OtaFleetAddDevicesError'
+- Member 'OtaValidationError' was added to Union type 'OtaFleetAddDevicesError'
+- Object type 'OtaFleetAddDevicesError' has description 'Errors that may occur when adding devices to an OTA fleet.'
+- Type 'OtaFleetCreateError' was added
+- Member 'OtaValidationError' was added to Union type 'OtaFleetCreateError'
+- Member 'OtaAlreadyExistsError' was added to Union type 'OtaFleetCreateError'
+- Object type 'OtaFleetCreateError' has description 'Errors that may occur when creating an OTA fleet.'
+- Type 'OtaFleetDeleteError' was added
+- Member 'OtaNotFoundError' was added to Union type 'OtaFleetDeleteError'
+- Object type 'OtaFleetDeleteError' has description 'Errors that may occur when deleting an OTA fleet.'
+- Type 'OtaFleetRemoveDevicesError' was added
+- Member 'OtaNotFoundError' was added to Union type 'OtaFleetRemoveDevicesError'
+- Member 'OtaValidationError' was added to Union type 'OtaFleetRemoveDevicesError'
+- Object type 'OtaFleetRemoveDevicesError' has description 'Errors that may occur when removing devices from an OTA fleet.'
+- Type 'OtaFleetUpdateError' was added
+- Member 'OtaNotFoundError' was added to Union type 'OtaFleetUpdateError'
+- Member 'OtaValidationError' was added to Union type 'OtaFleetUpdateError'
+- Member 'OtaAlreadyExistsError' was added to Union type 'OtaFleetUpdateError'
+- Object type 'OtaFleetUpdateError' has description 'Errors that may occur when updating an OTA fleet.'
+- Type 'OtaPackageCreateError' was added
+- Member 'OtaNotFoundError' was added to Union type 'OtaPackageCreateError'
+- Member 'OtaValidationError' was added to Union type 'OtaPackageCreateError'
+- Member 'OtaAlreadyExistsError' was added to Union type 'OtaPackageCreateError'
+- Object type 'OtaPackageCreateError' has description 'Errors that may occur when registering an OTA package.'
+- Type 'OtaPackageDeleteError' was added
+- Member 'OtaNotFoundError' was added to Union type 'OtaPackageDeleteError'
+- Object type 'OtaPackageDeleteError' has description 'Errors that may occur when deleting an OTA package.'
+- Type 'OtaDeploymentAssignmentInput' was added
+- Object type 'OtaDeploymentAssignmentInput' has description 'A package to assign to the ECUs with a given hardware identifier.'
+- Type 'OtaDeploymentCancelInput' was added
+- Object type 'OtaDeploymentCancelInput' has description 'Input for cancelling an OTA deployment.'
+- Type 'OtaDeploymentCreateForDeviceInput' was added
+- Object type 'OtaDeploymentCreateForDeviceInput' has description 'Input for creating an OTA deployment for a single device.'
+- Type 'OtaDeploymentCreateForFleetInput' was added
+- Object type 'OtaDeploymentCreateForFleetInput' has description 'Input for creating an OTA deployment for all devices of a single fleet.'
+- Type 'OtaDeviceDeleteInput' was added
+- Object type 'OtaDeviceDeleteInput' has description 'Input for deleting an OTA device.'
+- Type 'OtaDeviceListInput' was added
+- Object type 'OtaDeviceListInput' has description 'Filter criteria for listing OTA devices.'
+- Type 'OtaDeviceMetricsInput' was added
+- Object type 'OtaDeviceMetricsInput' has description '**Experimental** The time range and the metrics to return for an OTA device.'
+- Type 'OtaDeviceSortInput' was added
+- Object type 'OtaDeviceSortInput' has description 'Sort order for OTA devices.'
+- Type 'OtaFleetAddDevicesInput' was added
+- Object type 'OtaFleetAddDevicesInput' has description 'Input for adding devices to an OTA fleet.'
+- Type 'OtaFleetCreateInput' was added
+- Object type 'OtaFleetCreateInput' has description 'Input for creating a new OTA fleet.'
+- Type 'OtaFleetDeleteInput' was added
+- Object type 'OtaFleetDeleteInput' has description 'Input for deleting an OTA fleet.'
+- Type 'OtaFleetListInput' was added
+- Object type 'OtaFleetListInput' has description 'Filter criteria for listing OTA fleets.'
+- Type 'OtaFleetRemoveDevicesInput' was added
+- Object type 'OtaFleetRemoveDevicesInput' has description 'Input for removing devices from an OTA fleet.'
+- Type 'OtaFleetUpdateInput' was added
+- Object type 'OtaFleetUpdateInput' has description 'Input for updating an OTA fleet.'
+- Type 'OtaPackageCreateInput' was added
+- Object type 'OtaPackageCreateInput' has description 'Input for registering a new OTA package.'
+- Type 'OtaPackageDeleteInput' was added
+- Object type 'OtaPackageDeleteInput' has description 'Input for deleting an OTA package.'
+- Type 'OtaPackageListInput' was added
+- Object type 'OtaPackageListInput' has description 'Filter criteria for listing OTA packages.'
+- Type 'OtaPackageSortInput' was added
+- Object type 'OtaPackageSortInput' has description 'Sort order for OTA packages.'
+- Type 'OtaDeploymentStatus' was added
+- Enum value 'CANCELLED' was added to enum 'OtaDeploymentStatus'
+- Enum value 'COMPLETED' was added to enum 'OtaDeploymentStatus'
+- Enum value 'IN_PROGRESS' was added to enum 'OtaDeploymentStatus'
+- Enum value 'PENDING' was added to enum 'OtaDeploymentStatus'
+- Enum value 'SCHEDULED' was added to enum 'OtaDeploymentStatus'
+- Object type 'OtaDeploymentStatus' has description '**Experimental** The status of an OTA deployment on one target device. Whether a completed deployment succeeded is reported by the deployment result.'
+- Type 'OtaDeviceStatus' was added
+- Enum value 'ERROR' was added to enum 'OtaDeviceStatus'
+- Enum value 'NOT_SEEN' was added to enum 'OtaDeviceStatus'
+- Enum value 'OUTDATED' was added to enum 'OtaDeviceStatus'
+- Enum value 'UP_TO_DATE' was added to enum 'OtaDeviceStatus'
+- Enum value 'UPDATE_PENDING' was added to enum 'OtaDeviceStatus'
+- Enum value 'UPDATE_SCHEDULED' was added to enum 'OtaDeviceStatus'
+- Object type 'OtaDeviceStatus' has description '**Experimental** The OTA update status of a device.'
+- Type 'OtaFleetSortField' was added
+- Enum value 'CREATED_AT' was added to enum 'OtaFleetSortField'
+- Enum value 'NAME' was added to enum 'OtaFleetSortField'
+- Object type 'OtaFleetSortField' has description '**Experimental** The field to sort OTA fleets by. Fleets are always sorted in ascending order.'
+- Type 'OtaMetricAggregationMethod' was added
+- Enum value 'AVERAGE' was added to enum 'OtaMetricAggregationMethod'
+- Enum value 'COUNT' was added to enum 'OtaMetricAggregationMethod'
+- Enum value 'LAST' was added to enum 'OtaMetricAggregationMethod'
+- Enum value 'MAX' was added to enum 'OtaMetricAggregationMethod'
+- Enum value 'MIN' was added to enum 'OtaMetricAggregationMethod'
+- Enum value 'RAW' was added to enum 'OtaMetricAggregationMethod'
+- Object type 'OtaMetricAggregationMethod' has description '**Experimental** The method used to aggregate the values a device reported within one time bucket.'
+
+#### Arguments
+
+- Argument 'after: String' added to 'OtaDeployment.results'
+- Argument 'before: String' added to 'OtaDeployment.results'
+- Argument 'first: Int' added to 'OtaDeployment.results'
+- Argument 'last: Int' added to 'OtaDeployment.results'
+- Argument 'id: ID!' added to 'OtaDeploymentQueries.byId'
+- Argument 'ids: [ID!]!' added to 'OtaDeploymentQueries.byIds'
+- Argument 'after: String' added to 'OtaDeploymentQueries.listByDevice'
+- Argument 'before: String' added to 'OtaDeploymentQueries.listByDevice'
+- Argument 'deviceId: ID!' added to 'OtaDeploymentQueries.listByDevice'
+- Argument 'first: Int' added to 'OtaDeploymentQueries.listByDevice'
+- Argument 'last: Int' added to 'OtaDeploymentQueries.listByDevice'
+- Argument 'id: ID!' added to 'OtaDeploymentResultQueries.byId'
+- Argument 'ids: [ID!]!' added to 'OtaDeploymentResultQueries.byIds'
+- Argument 'id: ID!' added to 'OtaDeviceQueries.byId'
+- Argument 'ids: [ID!]!' added to 'OtaDeviceQueries.byIds'
+- Argument 'after: String' added to 'OtaDeviceQueries.list'
+- Argument 'args: OtaDeviceListInput' added to 'OtaDeviceQueries.list'
+- Argument 'before: String' added to 'OtaDeviceQueries.list'
+- Argument 'first: Int' added to 'OtaDeviceQueries.list'
+- Argument 'last: Int' added to 'OtaDeviceQueries.list'
+- Argument 'order: [OtaDeviceSortInput!]' added to 'OtaDeviceQueries.list'
+- Argument 'after: String' added to 'OtaFleet.devices'
+- Argument 'before: String' added to 'OtaFleet.devices'
+- Argument 'first: Int' added to 'OtaFleet.devices'
+- Argument 'last: Int' added to 'OtaFleet.devices'
+- Argument 'id: ID!' added to 'OtaFleetQueries.byId'
+- Argument 'ids: [ID!]!' added to 'OtaFleetQueries.byIds'
+- Argument 'after: String' added to 'OtaFleetQueries.list'
+- Argument 'args: OtaFleetListInput' added to 'OtaFleetQueries.list'
+- Argument 'before: String' added to 'OtaFleetQueries.list'
+- Argument 'first: Int' added to 'OtaFleetQueries.list'
+- Argument 'last: Int' added to 'OtaFleetQueries.list'
+- Argument 'orderBy: OtaFleetSortField' added to 'OtaFleetQueries.list'
+- Argument 'args: OtaDeviceMetricsInput!' added to 'OtaMetricsQueries.byDevice'
+- Argument 'deviceId: ID!' added to 'OtaMetricsQueries.byDevice'
+- Argument 'id: ID!' added to 'OtaPackageQueries.byId'
+- Argument 'ids: [ID!]!' added to 'OtaPackageQueries.byIds'
+- Argument 'after: String' added to 'OtaPackageQueries.list'
+- Argument 'args: OtaPackageListInput' added to 'OtaPackageQueries.list'
+- Argument 'before: String' added to 'OtaPackageQueries.list'
+- Argument 'first: Int' added to 'OtaPackageQueries.list'
+- Argument 'last: Int' added to 'OtaPackageQueries.list'
+- Argument 'order: [OtaPackageSortInput!]' added to 'OtaPackageQueries.list'
+
+#### Fields
+
+- Field 'field' was added to object type 'OtaAlreadyExistsError'
+- Field 'message' was added to object type 'OtaAlreadyExistsError'
+- Field 'assignments' was added to object type 'OtaDeployment'
+- Field 'createdAt' was added to object type 'OtaDeployment'
+- Field 'id' was added to object type 'OtaDeployment'
+- Field 'results' was added to object type 'OtaDeployment'
+- Field 'scheduledFor' was added to object type 'OtaDeployment'
+- Field 'targetDevice' was added to object type 'OtaDeployment'
+- Field 'targetFleet' was added to object type 'OtaDeployment'
+- Field 'hardwareId' was added to object type 'OtaDeploymentAssignment'
+- Field 'package' was added to object type 'OtaDeploymentAssignment'
+- Field 'deployment' was added to object type 'OtaDeploymentCancelPayload'
+- Field 'errors' was added to object type 'OtaDeploymentCancelPayload'
+- Field 'edges' was added to object type 'OtaDeploymentConnection'
+- Field 'nodes' was added to object type 'OtaDeploymentConnection'
+- Field 'pageInfo' was added to object type 'OtaDeploymentConnection'
+- Field 'totalCount' was added to object type 'OtaDeploymentConnection'
+- Field 'deployment' was added to object type 'OtaDeploymentCreateForDevicePayload'
+- Field 'errors' was added to object type 'OtaDeploymentCreateForDevicePayload'
+- Field 'deployment' was added to object type 'OtaDeploymentCreateForFleetPayload'
+- Field 'errors' was added to object type 'OtaDeploymentCreateForFleetPayload'
+- Field 'cursor' was added to object type 'OtaDeploymentEdge'
+- Field 'node' was added to object type 'OtaDeploymentEdge'
+- Field 'message' was added to object type 'OtaDeploymentNotCancellableError'
+- Field 'status' was added to object type 'OtaDeploymentNotCancellableError'
+- Directive 'experimental' was added to 'OtaDeploymentNotCancellableError.status'
+- Field 'byId' was added to object type 'OtaDeploymentQueries'
+- Field 'byIds' was added to object type 'OtaDeploymentQueries'
+- Field 'listByDevice' was added to object type 'OtaDeploymentQueries'
+- Field 'completedAt' was added to object type 'OtaDeploymentResult'
+- Field 'deployment' was added to object type 'OtaDeploymentResult'
+- Field 'device' was added to object type 'OtaDeploymentResult'
+- Field 'id' was added to object type 'OtaDeploymentResult'
+- Field 'isSuccessful' was added to object type 'OtaDeploymentResult'
+- Field 'resultCode' was added to object type 'OtaDeploymentResult'
+- Field 'resultDescription' was added to object type 'OtaDeploymentResult'
+- Field 'status' was added to object type 'OtaDeploymentResult'
+- Directive 'experimental' was added to 'OtaDeploymentResult.status'
+- Field 'edges' was added to object type 'OtaDeploymentResultConnection'
+- Field 'nodes' was added to object type 'OtaDeploymentResultConnection'
+- Field 'pageInfo' was added to object type 'OtaDeploymentResultConnection'
+- Field 'totalCount' was added to object type 'OtaDeploymentResultConnection'
+- Field 'cursor' was added to object type 'OtaDeploymentResultEdge'
+- Field 'node' was added to object type 'OtaDeploymentResultEdge'
+- Field 'byId' was added to object type 'OtaDeploymentResultQueries'
+- Field 'byIds' was added to object type 'OtaDeploymentResultQueries'
+- Field 'activatedAt' was added to object type 'OtaDevice'
+- Field 'createdAt' was added to object type 'OtaDevice'
+- Field 'deviceId' was added to object type 'OtaDevice'
+- Field 'hardwareId' was added to object type 'OtaDevice'
+- Field 'id' was added to object type 'OtaDevice'
+- Field 'lastSeenAt' was added to object type 'OtaDevice'
+- Field 'lastUpdatedAt' was added to object type 'OtaDevice'
+- Field 'name' was added to object type 'OtaDevice'
+- Field 'packages' was added to object type 'OtaDevice'
+- Field 'status' was added to object type 'OtaDevice'
+- Directive 'experimental' was added to 'OtaDevice.status'
+- Field 'edges' was added to object type 'OtaDeviceConnection'
+- Field 'nodes' was added to object type 'OtaDeviceConnection'
+- Field 'pageInfo' was added to object type 'OtaDeviceConnection'
+- Field 'totalCount' was added to object type 'OtaDeviceConnection'
+- Field 'deletedDeviceId' was added to object type 'OtaDeviceDeletePayload'
+- Field 'errors' was added to object type 'OtaDeviceDeletePayload'
+- Field 'cursor' was added to object type 'OtaDeviceEdge'
+- Field 'node' was added to object type 'OtaDeviceEdge'
+- Field 'device' was added to object type 'OtaDeviceMetrics'
+- Field 'series' was added to object type 'OtaDeviceMetrics'
+- Directive 'experimental' was added to object 'OtaDeviceMetrics'
+- Field 'byId' was added to object type 'OtaDeviceQueries'
+- Field 'byIds' was added to object type 'OtaDeviceQueries'
+- Field 'list' was added to object type 'OtaDeviceQueries'
+- Field 'createdAt' was added to object type 'OtaFleet'
+- Field 'devices' was added to object type 'OtaFleet'
+- Field 'id' was added to object type 'OtaFleet'
+- Field 'name' was added to object type 'OtaFleet'
+- Field 'errors' was added to object type 'OtaFleetAddDevicesPayload'
+- Field 'fleet' was added to object type 'OtaFleetAddDevicesPayload'
+- Field 'edges' was added to object type 'OtaFleetConnection'
+- Field 'nodes' was added to object type 'OtaFleetConnection'
+- Field 'pageInfo' was added to object type 'OtaFleetConnection'
+- Field 'totalCount' was added to object type 'OtaFleetConnection'
+- Field 'errors' was added to object type 'OtaFleetCreatePayload'
+- Field 'fleet' was added to object type 'OtaFleetCreatePayload'
+- Field 'deletedFleetId' was added to object type 'OtaFleetDeletePayload'
+- Field 'errors' was added to object type 'OtaFleetDeletePayload'
+- Field 'cursor' was added to object type 'OtaFleetEdge'
+- Field 'node' was added to object type 'OtaFleetEdge'
+- Field 'byId' was added to object type 'OtaFleetQueries'
+- Field 'byIds' was added to object type 'OtaFleetQueries'
+- Field 'list' was added to object type 'OtaFleetQueries'
+- Directive 'experimental' was added to 'OtaFleetQueries.list'
+- Field 'errors' was added to object type 'OtaFleetRemoveDevicesPayload'
+- Field 'fleet' was added to object type 'OtaFleetRemoveDevicesPayload'
+- Field 'errors' was added to object type 'OtaFleetUpdatePayload'
+- Field 'fleet' was added to object type 'OtaFleetUpdatePayload'
+- Field 'hardwareId' was added to object type 'OtaIncompatibleHardwareError'
+- Field 'message' was added to object type 'OtaIncompatibleHardwareError'
+- Field 'packageId' was added to object type 'OtaIncompatibleHardwareError'
+- Field 'timestamp' was added to object type 'OtaMetricDataPoint'
+- Field 'value' was added to object type 'OtaMetricDataPoint'
+- Directive 'experimental' was added to object 'OtaMetricDataPoint'
+- Field 'aggregationBucket' was added to object type 'OtaMetricSeries'
+- Field 'aggregationMethod' was added to object type 'OtaMetricSeries'
+- Field 'dataPoints' was added to object type 'OtaMetricSeries'
+- Field 'name' was added to object type 'OtaMetricSeries'
+- Directive 'experimental' was added to object 'OtaMetricSeries'
+- Field 'byDevice' was added to object type 'OtaMetricsQueries'
+- Directive 'experimental' was added to object 'OtaMetricsQueries'
+- Field 'message' was added to object type 'OtaNotFoundError'
+- Field 'resourceId' was added to object type 'OtaNotFoundError'
+- Field 'createdAt' was added to object type 'OtaPackage'
+- Field 'description' was added to object type 'OtaPackage'
+- Field 'hardwareIds' was added to object type 'OtaPackage'
+- Field 'hashes' was added to object type 'OtaPackage'
+- Field 'id' was added to object type 'OtaPackage'
+- Field 'name' was added to object type 'OtaPackage'
+- Field 'size' was added to object type 'OtaPackage'
+- Field 'version' was added to object type 'OtaPackage'
+- Field 'edges' was added to object type 'OtaPackageConnection'
+- Field 'nodes' was added to object type 'OtaPackageConnection'
+- Field 'pageInfo' was added to object type 'OtaPackageConnection'
+- Field 'totalCount' was added to object type 'OtaPackageConnection'
+- Field 'errors' was added to object type 'OtaPackageCreatePayload'
+- Field 'package' was added to object type 'OtaPackageCreatePayload'
+- Field 'deletedPackageId' was added to object type 'OtaPackageDeletePayload'
+- Field 'errors' was added to object type 'OtaPackageDeletePayload'
+- Field 'cursor' was added to object type 'OtaPackageEdge'
+- Field 'node' was added to object type 'OtaPackageEdge'
+- Field 'algorithm' was added to object type 'OtaPackageHash'
+- Field 'value' was added to object type 'OtaPackageHash'
+- Field 'byId' was added to object type 'OtaPackageQueries'
+- Field 'byIds' was added to object type 'OtaPackageQueries'
+- Field 'list' was added to object type 'OtaPackageQueries'
+- Field 'gatewayUrl' was added to object type 'OtaProvisioningToken'
+- Field 'provisioningUrl' was added to object type 'OtaProvisioningToken'
+- Field 'token' was added to object type 'OtaProvisioningToken'
+- Field 'provisioningToken' was added to object type 'OtaProvisioningTokenCreatePayload'
+- Field 'deployment' was added to object type 'OtaQueries'
+- Field 'deploymentResult' was added to object type 'OtaQueries'
+- Field 'device' was added to object type 'OtaQueries'
+- Field 'fleet' was added to object type 'OtaQueries'
+- Field 'metrics' was added to object type 'OtaQueries'
+- Directive 'experimental' was added to 'OtaQueries.metrics'
+- Field 'package' was added to object type 'OtaQueries'
+- Field 'field' was added to object type 'OtaValidationError'
+- Field 'message' was added to object type 'OtaValidationError'
+- Field 'hardwareId' was added to object type 'OtaVersionDowngradeError'
+- Field 'installedVersion' was added to object type 'OtaVersionDowngradeError'
+- Field 'message' was added to object type 'OtaVersionDowngradeError'
+- Field 'requestedVersion' was added to object type 'OtaVersionDowngradeError'
+- Directive 'experimental' was added to enum 'OtaDeploymentStatus'
+- Directive 'experimental' was added to enum 'OtaDeviceStatus'
+- Directive 'experimental' was added to enum 'OtaFleetSortField'
+- Directive 'experimental' was added to enum 'OtaMetricAggregationMethod'
+
+#### Input / Payload
+
+- Input field 'hardwareId' of type 'String' was added to input object type 'OtaDeploymentAssignmentInput'
+- Input field 'packageId' of type 'ID!' was added to input object type 'OtaDeploymentAssignmentInput'
+- Input field 'id' of type 'ID!' was added to input object type 'OtaDeploymentCancelInput'
+- Input field 'assignments' of type '[OtaDeploymentAssignmentInput!]!' was added to input object type 'OtaDeploymentCreateForDeviceInput'
+- Input field 'deviceId' of type 'ID!' was added to input object type 'OtaDeploymentCreateForDeviceInput'
+- Input field 'scheduledFor' of type 'DateTime' was added to input object type 'OtaDeploymentCreateForDeviceInput'
+- Input field 'assignments' of type '[OtaDeploymentAssignmentInput!]!' was added to input object type 'OtaDeploymentCreateForFleetInput'
+- Input field 'fleetId' of type 'ID!' was added to input object type 'OtaDeploymentCreateForFleetInput'
+- Input field 'id' of type 'ID!' was added to input object type 'OtaDeviceDeleteInput'
+- Input field 'nameContains' of type 'String' was added to input object type 'OtaDeviceListInput'
+- Input field 'from' of type 'DateTime!' was added to input object type 'OtaDeviceMetricsInput'
+- Input field 'names' of type '[String!]' was added to input object type 'OtaDeviceMetricsInput'
+- Input field 'resolution' of type 'Int' was added to input object type 'OtaDeviceMetricsInput'
+- Input field 'to' of type 'DateTime!' was added to input object type 'OtaDeviceMetricsInput'
+- Directive 'experimental' was added to input object 'OtaDeviceMetricsInput'
+- Input field 'activatedAt' of type 'SortEnumType' was added to input object type 'OtaDeviceSortInput'
+- Input field 'createdAt' of type 'SortEnumType' was added to input object type 'OtaDeviceSortInput'
+- Input field 'deviceId' of type 'SortEnumType' was added to input object type 'OtaDeviceSortInput'
+- Input field 'lastSeenAt' of type 'SortEnumType' was added to input object type 'OtaDeviceSortInput'
+- Input field 'name' of type 'SortEnumType' was added to input object type 'OtaDeviceSortInput'
+- Input field 'deviceIds' of type '[ID!]!' was added to input object type 'OtaFleetAddDevicesInput'
+- Input field 'fleetId' of type 'ID!' was added to input object type 'OtaFleetAddDevicesInput'
+- Input field 'name' of type 'String!' was added to input object type 'OtaFleetCreateInput'
+- Input field 'id' of type 'ID!' was added to input object type 'OtaFleetDeleteInput'
+- Input field 'nameContains' of type 'String' was added to input object type 'OtaFleetListInput'
+- Input field 'deviceIds' of type '[ID!]!' was added to input object type 'OtaFleetRemoveDevicesInput'
+- Input field 'fleetId' of type 'ID!' was added to input object type 'OtaFleetRemoveDevicesInput'
+- Input field 'id' of type 'ID!' was added to input object type 'OtaFleetUpdateInput'
+- Input field 'name' of type 'String!' was added to input object type 'OtaFleetUpdateInput'
+- Input field 'description' of type 'String' was added to input object type 'OtaPackageCreateInput'
+- Input field 'fileId' of type 'String!' was added to input object type 'OtaPackageCreateInput'
+- Input field 'hardwareIds' of type '[String!]!' was added to input object type 'OtaPackageCreateInput'
+- Input field 'name' of type 'String!' was added to input object type 'OtaPackageCreateInput'
+- Input field 'version' of type 'String!' was added to input object type 'OtaPackageCreateInput'
+- Input field 'id' of type 'ID!' was added to input object type 'OtaPackageDeleteInput'
+- Input field 'hardwareIds' of type '[String!]' was added to input object type 'OtaPackageListInput'
+- Input field 'name' of type 'String' was added to input object type 'OtaPackageListInput'
+- Input field 'nameContains' of type 'String' was added to input object type 'OtaPackageListInput'
+- Input field 'createdAt' of type 'SortEnumType' was added to input object type 'OtaPackageSortInput'
+- Input field 'name' of type 'SortEnumType' was added to input object type 'OtaPackageSortInput'
+
+
