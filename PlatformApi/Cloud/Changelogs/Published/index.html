@@ -74,6 +74,223 @@
   <main><div class="wrap">
       <section class="year" id="year-2026">
         
+        <article class="entry" id="entry-2026-12-11">
+          <details open class="entry-d">
+            <summary><h3><a href="#entry-2026-12-11">11-Dec-2026</a></h3></summary>
+            <details open class="sect-d"><summary><h4>🔴 Breaking Changes (30)</h4></summary>
+<details open class="ctx-d"><summary><h5>Renesas (preview)</h5></summary>
+<details open class="kind-d"><summary><h6>🔍 Query</h6></summary>
+<ul>
+<li><span class="br">−</span> <span>Field <code>rsaMotorStudioEasyModeConfigById</code> was removed from object type <code>Query</code></span></li>
+<li><span class="br">−</span> <span>Field <code>rsaMotorStudioEasyModeConfigs</code> was removed from object type <code>Query</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>✏️ Mutation</h6></summary>
+<ul>
+<li><span class="br">−</span> <span>Field <code>rsaMotorStudioCreateEasyModeConfig</code> was removed from object type <code>Mutation</code></span></li>
+<li><span class="br">−</span> <span>Field <code>rsaMotorStudioDeleteEasyModeConfig</code> was removed from object type <code>Mutation</code></span></li>
+<li><span class="br">−</span> <span>Field <code>rsaMotorStudioUpdateEasyModeConfig</code> was removed from object type <code>Mutation</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Types</h6></summary>
+<ul>
+<li><span class="br">−</span> <span>Type <code>RsaMotorStudioCreateEasyModeConfigPayload</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>RsaMotorStudioDeleteEasyModeConfigPayload</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>RsaMotorStudioEasyModeConfig</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>RsaMotorStudioSlider</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>RsaMotorStudioUpdateEasyModeConfigPayload</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>RsaMotorStudioCreateEasyModeConfigInput</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>RsaMotorStudioCreateSliderInput</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>RsaMotorStudioDeleteEasyModeConfigInput</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>RsaMotorStudioUpdateEasyModeConfigInput</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>RsaMotorStudioUpdateSliderInput</code> was removed</span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Fields</h6></summary>
+<ul>
+<li><span class="br">−</span> <span>Field <code>easyModeConfigs</code> was removed from object type <code>RsaMotorStudioProject</code></span></li>
+<li><span class="br">−</span> <span>Field <code>color</code> was removed from object type <code>RsaMotorStudioScopeChannelConfig</code></span></li>
+<li><span class="br">−</span> <span>Field <code>offset</code> was removed from object type <code>RsaMotorStudioScopeChannelConfig</code></span></li>
+<li><span class="br">−</span> <span>Field <code>scale</code> was removed from object type <code>RsaMotorStudioScopeChannelConfig</code></span></li>
+<li><span class="br">−</span> <span>Field <code>channelIndexes</code> was removed from object type <code>RsaMotorStudioScopeView</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Input / Payload</h6></summary>
+<ul>
+<li><span class="br">−</span> <span>Input field <code>color</code> was removed from input object type <code>RsaMotorStudioCreateScopeChannelInput</code></span></li>
+<li><span class="br">−</span> <span>Input field <code>offset</code> was removed from input object type <code>RsaMotorStudioCreateScopeChannelInput</code></span></li>
+<li><span class="br">−</span> <span>Input field <code>scale</code> was removed from input object type <code>RsaMotorStudioCreateScopeChannelInput</code></span></li>
+<li><span class="br">−</span> <span>Input field <code>channelIndexes</code> was removed from input object type <code>RsaMotorStudioCreateScopeViewInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>channels</code> of type <code>[RsaMotorStudioScopeViewChannelInput!]!</code> was added to input object type <code>RsaMotorStudioCreateScopeViewInput</code></span></li>
+<li><span class="br">−</span> <span>Input field <code>color</code> was removed from input object type <code>RsaMotorStudioScopeChannelInput</code></span></li>
+<li><span class="br">−</span> <span>Input field <code>offset</code> was removed from input object type <code>RsaMotorStudioScopeChannelInput</code></span></li>
+<li><span class="br">−</span> <span>Input field <code>scale</code> was removed from input object type <code>RsaMotorStudioScopeChannelInput</code></span></li>
+<li><span class="br">−</span> <span>Input field <code>channelIndexes</code> was removed from input object type <code>RsaMotorStudioUpdateScopeViewInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>channels</code> of type <code>[RsaMotorStudioScopeViewChannelInput!]!</code> was added to input object type <code>RsaMotorStudioUpdateScopeViewInput</code></span></li>
+</ul>
+<hr>
+</details></details></details><details open class="sect-d"><summary><h4>✅ Non-Breaking Changes (146)</h4></summary>
+<details open class="ctx-d"><summary><h5>Renesas (preview)</h5></summary>
+<details open class="kind-d"><summary><h6>🔍 Query</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Field <code>rsaMotorStudioMonitorAndControlConfigById</code> was added to object type <code>Query</code></span></li>
+<li><span class="ba">+</span> <span>Argument <code>configId: String!</code> added to <code>Query.rsaMotorStudioMonitorAndControlConfigById</code></span></li>
+<li><span class="ba">+</span> <span>Argument <code>projectId: ID!</code> added to <code>Query.rsaMotorStudioMonitorAndControlConfigById</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to <code>Query.rsaMotorStudioMonitorAndControlConfigById</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>rsaMotorStudioMonitorAndControlConfigs</code> was added to object type <code>Query</code></span></li>
+<li><span class="ba">+</span> <span>Argument <code>projectId: ID!</code> added to <code>Query.rsaMotorStudioMonitorAndControlConfigs</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to <code>Query.rsaMotorStudioMonitorAndControlConfigs</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>✏️ Mutation</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Field <code>rsaMotorStudioCreateMonitorAndControlConfig</code> was added to object type <code>Mutation</code></span></li>
+<li><span class="ba">+</span> <span>Argument <code>input: RsaMotorStudioCreateMonitorAndControlConfigInput!</code> added to <code>Mutation.rsaMotorStudioCreateMonitorAndControlConfig</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to <code>Mutation.rsaMotorStudioCreateMonitorAndControlConfig</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>rsaMotorStudioDeleteMonitorAndControlConfig</code> was added to object type <code>Mutation</code></span></li>
+<li><span class="ba">+</span> <span>Argument <code>input: RsaMotorStudioDeleteMonitorAndControlConfigInput!</code> added to <code>Mutation.rsaMotorStudioDeleteMonitorAndControlConfig</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to <code>Mutation.rsaMotorStudioDeleteMonitorAndControlConfig</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>rsaMotorStudioUpdateMonitorAndControlConfig</code> was added to object type <code>Mutation</code></span></li>
+<li><span class="ba">+</span> <span>Argument <code>input: RsaMotorStudioUpdateMonitorAndControlConfigInput!</code> added to <code>Mutation.rsaMotorStudioUpdateMonitorAndControlConfig</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to <code>Mutation.rsaMotorStudioUpdateMonitorAndControlConfig</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Types</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Type <code>RsaMotorStudioChart</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>RsaMotorStudioChart</code> has description <code>**Experimental**</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>RsaMotorStudioControlVariable</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>RsaMotorStudioControlVariable</code> has description <code>**Experimental**</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>RsaMotorStudioCreateMonitorAndControlConfigPayload</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>RsaMotorStudioCreateMonitorAndControlConfigPayload</code> has description <code>**Experimental**</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>RsaMotorStudioDeleteMonitorAndControlConfigPayload</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>RsaMotorStudioDeleteMonitorAndControlConfigPayload</code> has description <code>**Experimental**</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>RsaMotorStudioGauge</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>RsaMotorStudioGauge</code> has description <code>**Experimental**</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>RsaMotorStudioMonitorAndControlConfig</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>RsaMotorStudioMonitorAndControlConfig</code> has description <code>**Experimental**</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>RsaMotorStudioScopeViewChannel</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>RsaMotorStudioScopeViewChannel</code> has description <code>**Experimental**</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>RsaMotorStudioUpdateMonitorAndControlConfigPayload</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>RsaMotorStudioUpdateMonitorAndControlConfigPayload</code> has description <code>**Experimental**</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>RsaMotorStudioChartInput</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>RsaMotorStudioChartInput</code> has description <code>**Experimental**</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>RsaMotorStudioControlVariableInput</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>RsaMotorStudioControlVariableInput</code> has description <code>**Experimental**</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>RsaMotorStudioCreateMonitorAndControlConfigInput</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>RsaMotorStudioCreateMonitorAndControlConfigInput</code> has description <code>**Experimental** Represents input value for motor studio project monitor and control config creation.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>RsaMotorStudioDeleteMonitorAndControlConfigInput</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>RsaMotorStudioDeleteMonitorAndControlConfigInput</code> has description <code>**Experimental**</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>RsaMotorStudioGaugeInput</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>RsaMotorStudioGaugeInput</code> has description <code>**Experimental**</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>RsaMotorStudioScopeViewChannelInput</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>RsaMotorStudioScopeViewChannelInput</code> has description <code>**Experimental**</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>RsaMotorStudioUpdateMonitorAndControlConfigInput</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>RsaMotorStudioUpdateMonitorAndControlConfigInput</code> has description <code>**Experimental**</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Fields</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Field <code>chartId</code> was added to object type <code>RsaMotorStudioChart</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>isAutoScale</code> was added to object type <code>RsaMotorStudioChart</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>maxValue</code> was added to object type <code>RsaMotorStudioChart</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>minValue</code> was added to object type <code>RsaMotorStudioChart</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>variableNames</code> was added to object type <code>RsaMotorStudioChart</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>RsaMotorStudioChart</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>defaultValue</code> was added to object type <code>RsaMotorStudioControlVariable</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>description</code> was added to object type <code>RsaMotorStudioControlVariable</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>displayName</code> was added to object type <code>RsaMotorStudioControlVariable</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>isReadOnly</code> was added to object type <code>RsaMotorStudioControlVariable</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>max</code> was added to object type <code>RsaMotorStudioControlVariable</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>min</code> was added to object type <code>RsaMotorStudioControlVariable</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>snap</code> was added to object type <code>RsaMotorStudioControlVariable</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>step</code> was added to object type <code>RsaMotorStudioControlVariable</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>unit</code> was added to object type <code>RsaMotorStudioControlVariable</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>variableId</code> was added to object type <code>RsaMotorStudioControlVariable</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>variableName</code> was added to object type <code>RsaMotorStudioControlVariable</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>RsaMotorStudioControlVariable</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>config</code> was added to object type <code>RsaMotorStudioCreateMonitorAndControlConfigPayload</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>RsaMotorStudioCreateMonitorAndControlConfigPayload</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>isDeleted</code> was added to object type <code>RsaMotorStudioDeleteMonitorAndControlConfigPayload</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>RsaMotorStudioDeleteMonitorAndControlConfigPayload</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>gaugeId</code> was added to object type <code>RsaMotorStudioGauge</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>isAutoScale</code> was added to object type <code>RsaMotorStudioGauge</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>limit</code> was added to object type <code>RsaMotorStudioGauge</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>unit</code> was added to object type <code>RsaMotorStudioGauge</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>variableName</code> was added to object type <code>RsaMotorStudioGauge</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>RsaMotorStudioGauge</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>charts</code> was added to object type <code>RsaMotorStudioMonitorAndControlConfig</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>configId</code> was added to object type <code>RsaMotorStudioMonitorAndControlConfig</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>gauges</code> was added to object type <code>RsaMotorStudioMonitorAndControlConfig</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>modifiedAt</code> was added to object type <code>RsaMotorStudioMonitorAndControlConfig</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>modifiedBy</code> was added to object type <code>RsaMotorStudioMonitorAndControlConfig</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>modifiedById</code> was added to object type <code>RsaMotorStudioMonitorAndControlConfig</code></span></li>
+<li><span class="bc">Δ</span> <span>Field <code>RsaMotorStudioMonitorAndControlConfig.modifiedById</code> is deprecated</span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>deprecated</code> was added to <code>RsaMotorStudioMonitorAndControlConfig.modifiedById</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>path</code> was added to object type <code>RsaMotorStudioMonitorAndControlConfig</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>projectId</code> was added to object type <code>RsaMotorStudioMonitorAndControlConfig</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>tuningParameterKeys</code> was added to object type <code>RsaMotorStudioMonitorAndControlConfig</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>variables</code> was added to object type <code>RsaMotorStudioMonitorAndControlConfig</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>RsaMotorStudioMonitorAndControlConfig</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>channelIndex</code> was added to object type <code>RsaMotorStudioScopeViewChannel</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>color</code> was added to object type <code>RsaMotorStudioScopeViewChannel</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>offset</code> was added to object type <code>RsaMotorStudioScopeViewChannel</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>scale</code> was added to object type <code>RsaMotorStudioScopeViewChannel</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>RsaMotorStudioScopeViewChannel</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>config</code> was added to object type <code>RsaMotorStudioUpdateMonitorAndControlConfigPayload</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>RsaMotorStudioUpdateMonitorAndControlConfigPayload</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>monitorAndControlConfigs</code> was added to object type <code>RsaMotorStudioProject</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to <code>RsaMotorStudioProject.monitorAndControlConfigs</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>name</code> was added to object type <code>RsaMotorStudioScopeCapture</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>channels</code> was added to object type <code>RsaMotorStudioScopeView</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Input / Payload</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Input field <code>chartId</code> of type <code>String</code> was added to input object type <code>RsaMotorStudioChartInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>isAutoScale</code> of type <code>Boolean!</code> was added to input object type <code>RsaMotorStudioChartInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>maxValue</code> of type <code>Float</code> was added to input object type <code>RsaMotorStudioChartInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>minValue</code> of type <code>Float</code> was added to input object type <code>RsaMotorStudioChartInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>variableNames</code> of type <code>[String!]!</code> was added to input object type <code>RsaMotorStudioChartInput</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to input object <code>RsaMotorStudioChartInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>defaultValue</code> of type <code>Float</code> was added to input object type <code>RsaMotorStudioControlVariableInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>description</code> of type <code>String</code> was added to input object type <code>RsaMotorStudioControlVariableInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>displayName</code> of type <code>String!</code> was added to input object type <code>RsaMotorStudioControlVariableInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>isReadOnly</code> of type <code>Boolean!</code> was added to input object type <code>RsaMotorStudioControlVariableInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>max</code> of type <code>Float!</code> was added to input object type <code>RsaMotorStudioControlVariableInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>min</code> of type <code>Float!</code> was added to input object type <code>RsaMotorStudioControlVariableInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>snap</code> of type <code>Boolean!</code> was added to input object type <code>RsaMotorStudioControlVariableInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>step</code> of type <code>Float</code> was added to input object type <code>RsaMotorStudioControlVariableInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>unit</code> of type <code>String</code> was added to input object type <code>RsaMotorStudioControlVariableInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>variableId</code> of type <code>String</code> was added to input object type <code>RsaMotorStudioControlVariableInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>variableName</code> of type <code>String!</code> was added to input object type <code>RsaMotorStudioControlVariableInput</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to input object <code>RsaMotorStudioControlVariableInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>charts</code> of type <code>[RsaMotorStudioChartInput!]!</code> was added to input object type <code>RsaMotorStudioCreateMonitorAndControlConfigInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>gauges</code> of type <code>[RsaMotorStudioGaugeInput!]!</code> was added to input object type <code>RsaMotorStudioCreateMonitorAndControlConfigInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>path</code> of type <code>String!</code> was added to input object type <code>RsaMotorStudioCreateMonitorAndControlConfigInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>projectId</code> of type <code>ID!</code> was added to input object type <code>RsaMotorStudioCreateMonitorAndControlConfigInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>tuningParameterKeys</code> of type <code>[String!]!</code> was added to input object type <code>RsaMotorStudioCreateMonitorAndControlConfigInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>variables</code> of type <code>[RsaMotorStudioControlVariableInput!]!</code> was added to input object type <code>RsaMotorStudioCreateMonitorAndControlConfigInput</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to input object <code>RsaMotorStudioCreateMonitorAndControlConfigInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>configId</code> of type <code>String!</code> was added to input object type <code>RsaMotorStudioDeleteMonitorAndControlConfigInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>projectId</code> of type <code>ID!</code> was added to input object type <code>RsaMotorStudioDeleteMonitorAndControlConfigInput</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to input object <code>RsaMotorStudioDeleteMonitorAndControlConfigInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>gaugeId</code> of type <code>String</code> was added to input object type <code>RsaMotorStudioGaugeInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>isAutoScale</code> of type <code>Boolean!</code> was added to input object type <code>RsaMotorStudioGaugeInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>limit</code> of type <code>Float</code> was added to input object type <code>RsaMotorStudioGaugeInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>unit</code> of type <code>String</code> was added to input object type <code>RsaMotorStudioGaugeInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>variableName</code> of type <code>String!</code> was added to input object type <code>RsaMotorStudioGaugeInput</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to input object <code>RsaMotorStudioGaugeInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>channelIndex</code> of type <code>Int!</code> was added to input object type <code>RsaMotorStudioScopeViewChannelInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>color</code> of type <code>String!</code> was added to input object type <code>RsaMotorStudioScopeViewChannelInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>offset</code> of type <code>Float</code> was added to input object type <code>RsaMotorStudioScopeViewChannelInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>scale</code> of type <code>Float</code> was added to input object type <code>RsaMotorStudioScopeViewChannelInput</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to input object <code>RsaMotorStudioScopeViewChannelInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>charts</code> of type <code>[RsaMotorStudioChartInput!]!</code> was added to input object type <code>RsaMotorStudioUpdateMonitorAndControlConfigInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>configId</code> of type <code>String!</code> was added to input object type <code>RsaMotorStudioUpdateMonitorAndControlConfigInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>gauges</code> of type <code>[RsaMotorStudioGaugeInput!]!</code> was added to input object type <code>RsaMotorStudioUpdateMonitorAndControlConfigInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>path</code> of type <code>String</code> was added to input object type <code>RsaMotorStudioUpdateMonitorAndControlConfigInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>projectId</code> of type <code>ID!</code> was added to input object type <code>RsaMotorStudioUpdateMonitorAndControlConfigInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>tuningParameterKeys</code> of type <code>[String!]!</code> was added to input object type <code>RsaMotorStudioUpdateMonitorAndControlConfigInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>variables</code> of type <code>[RsaMotorStudioControlVariableInput!]!</code> was added to input object type <code>RsaMotorStudioUpdateMonitorAndControlConfigInput</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to input object <code>RsaMotorStudioUpdateMonitorAndControlConfigInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>name</code> of type <code>String</code> was added to input object type <code>RsaMotorStudioCreateScopeCaptureInput</code></span></li>
+</ul>
+</details></details></details>
+          </details>
+        </article>
         <article class="entry" id="entry-2026-12-10">
           <details open class="entry-d">
             <summary><h3><a href="#entry-2026-12-10">10-Dec-2026</a></h3></summary>
