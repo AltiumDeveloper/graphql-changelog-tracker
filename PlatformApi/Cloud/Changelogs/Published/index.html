@@ -74,6 +74,87 @@
   <main><div class="wrap">
       <section class="year" id="year-2026">
         
+        <article class="entry" id="entry-2026-12-15">
+          <details open class="entry-d">
+            <summary><h3><a href="#entry-2026-12-15">15-Dec-2026</a></h3></summary>
+            <details open class="sect-d"><summary><h4>✅ Non-Breaking Changes (61)</h4></summary>
+<details open class="ctx-d"><summary><h5>Library Management</h5></summary>
+<details open class="kind-d"><summary><h6>🔍 Query</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Field <code>desPartBomOrProjectUsages</code> was added to object type <code>Query</code></span></li>
+<li><span class="ba">+</span> <span>Argument <code>after: String</code> added to <code>Query.desPartBomOrProjectUsages</code></span></li>
+<li><span class="ba">+</span> <span>Argument <code>first: Int</code> added to <code>Query.desPartBomOrProjectUsages</code></span></li>
+<li><span class="ba">+</span> <span>Argument <code>partId: ID!</code> added to <code>Query.desPartBomOrProjectUsages</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>listSize</code> was added to <code>Query.desPartBomOrProjectUsages</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>desPartComponentUsages</code> was added to object type <code>Query</code></span></li>
+<li><span class="ba">+</span> <span>Argument <code>after: String</code> added to <code>Query.desPartComponentUsages</code></span></li>
+<li><span class="ba">+</span> <span>Argument <code>first: Int</code> added to <code>Query.desPartComponentUsages</code></span></li>
+<li><span class="ba">+</span> <span>Argument <code>partId: ID!</code> added to <code>Query.desPartComponentUsages</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>listSize</code> was added to <code>Query.desPartComponentUsages</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Types</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Type <code>DesPartBomOrProjectUsage</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesPartBomOrProjectUsage</code> has description <code>Represents a usage of a part in a BOM, a consolidated BOM, a release of them, a project or an assembly variant.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesPartBomOrProjectUsagesConnection</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesPartBomOrProjectUsagesConnection</code> has description <code>A connection to a list of items.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesPartBomOrProjectUsagesEdge</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesPartBomOrProjectUsagesEdge</code> has description <code>An edge in a connection.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesPartComponentRevisionUsage</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesPartComponentRevisionUsage</code> has description <code>Represents a usage of a part in a component revision.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesPartComponentUsagesConnection</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesPartComponentUsagesConnection</code> has description <code>A connection to a list of items.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesPartComponentUsagesEdge</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesPartComponentUsagesEdge</code> has description <code>An edge in a connection.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesPartTopBomOrProjectUsages</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesPartTopBomOrProjectUsages</code> has description <code>Represents the most relevant usages of a part in BOMs, consolidated BOMs, their releases, projects and assembly variants. Use the `desPartBomOrProjectUsages` query to get all of them.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesPartTopComponentUsages</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesPartTopComponentUsages</code> has description <code>Represents the most relevant usages of a part in component revisions. Use the `desPartComponentUsages` query to get all of them.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesPartUsedBy</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesPartUsedBy</code> has description <code>Represents the entities a part is used in, the most relevant first: work in progress or of an applicable lifecycle state before the others, deleted ones last, the most recently modified first.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesPartWorkspaceLibraryFilter</code> was added</span></li>
+<li><span class="ba">+</span> <span>Enum value <code>IN_LIBRARY</code> was added to enum <code>DesPartWorkspaceLibraryFilter</code></span></li>
+<li><span class="ba">+</span> <span>Enum value <code>NOT_IN_LIBRARY</code> was added to enum <code>DesPartWorkspaceLibraryFilter</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Fields</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Field <code>alternativeForElementIds</code> was added to object type <code>DesPartBomOrProjectUsage</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>alternativePartsForElementIds</code> was added to object type <code>DesPartBomOrProjectUsage</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>designators</code> was added to object type <code>DesPartBomOrProjectUsage</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>elementIds</code> was added to object type <code>DesPartBomOrProjectUsage</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>entityId</code> was added to object type <code>DesPartBomOrProjectUsage</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>linkedComponentIds</code> was added to object type <code>DesPartBomOrProjectUsage</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>variantId</code> was added to object type <code>DesPartBomOrProjectUsage</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>edges</code> was added to object type <code>DesPartBomOrProjectUsagesConnection</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>nodes</code> was added to object type <code>DesPartBomOrProjectUsagesConnection</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>pageInfo</code> was added to object type <code>DesPartBomOrProjectUsagesConnection</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>cursor</code> was added to object type <code>DesPartBomOrProjectUsagesEdge</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>node</code> was added to object type <code>DesPartBomOrProjectUsagesEdge</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>componentRevisionId</code> was added to object type <code>DesPartComponentRevisionUsage</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>partChoiceIds</code> was added to object type <code>DesPartComponentRevisionUsage</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>edges</code> was added to object type <code>DesPartComponentUsagesConnection</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>nodes</code> was added to object type <code>DesPartComponentUsagesConnection</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>pageInfo</code> was added to object type <code>DesPartComponentUsagesConnection</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>cursor</code> was added to object type <code>DesPartComponentUsagesEdge</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>node</code> was added to object type <code>DesPartComponentUsagesEdge</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>hasMore</code> was added to object type <code>DesPartTopBomOrProjectUsages</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>usages</code> was added to object type <code>DesPartTopBomOrProjectUsages</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>hasMore</code> was added to object type <code>DesPartTopComponentUsages</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>usages</code> was added to object type <code>DesPartTopComponentUsages</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>bomOrProjectUsages</code> was added to object type <code>DesPartUsedBy</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>componentUsages</code> was added to object type <code>DesPartUsedBy</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>usedBy</code> was added to object type <code>DesPart</code></span></li>
+<li><span class="bc">Δ</span> <span>Field <code>DesPart.usages</code> is deprecated</span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>deprecated</code> was added to <code>DesPart.usages</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Input / Payload</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Input field <code>workspaceLibrary</code> of type <code>DesPartWorkspaceLibraryFilter</code> was added to input object type <code>DesPartGlobalSearchFilterInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>workspaceLibrary</code> of type <code>DesPartWorkspaceLibraryFilter</code> was added to input object type <code>DesPartSearchSuggestionFilterInput</code></span></li>
+</ul>
+</details></details></details>
+          </details>
+        </article>
         <article class="entry" id="entry-2026-12-12">
           <details open class="entry-d">
             <summary><h3><a href="#entry-2026-12-12">12-Dec-2026</a></h3></summary>
