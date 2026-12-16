@@ -22,7 +22,7 @@ if (!mode || !outputDir || inputDirs.length === 0) {
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const formatDate = (d) => { const [y, m, day] = d.split('-'); return `${day}-${MONTHS[+m-1]}-${y}`; }; // dd-MMM-yyyy
 const escapeHtml = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const MODE_DISPLAY = { Cloud: 'Platform API', SprintUpdate: 'Platform API — Sprint Update' };
+const MODE_DISPLAY = { Cloud: 'Altium 365 API', SprintUpdate: 'Platform API — Sprint Update' };
 const modeLabel = MODE_DISPLAY[mode] ?? `Platform API — ${mode}`;
 
 // Entry heading, derived from the file name per mode:
@@ -180,8 +180,7 @@ const html = `<!doctype html>
     header.site { border-bottom:1px solid var(--border); background:var(--canvas); }
     .wrap { max-width:1012px; margin:0 auto; padding:0 24px; }
     header.site .wrap { padding:32px 24px; }
-    header.site h1 { margin:0 0 4px; font-size:28px; }
-    header.site p { margin:0; color:var(--muted); }
+    header.site h1 { margin:0; font-size:28px; }
     nav.years { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--border); z-index:1; }
     nav.years .wrap { display:flex; gap:16px; flex-wrap:wrap; padding:12px 24px; }
     nav.years a { color:var(--muted); font-weight:600; }
@@ -234,7 +233,6 @@ const html = `<!doctype html>
   <header class="site">
     <div class="wrap">
       <h1>${escapeHtml(modeLabel)}</h1>
-      <p>GraphQL schema changelog</p>
     </div>
   </header>
   ${years.length ? `<nav class="years"><div class="wrap">${yearNav}</div></nav>` : ''}
