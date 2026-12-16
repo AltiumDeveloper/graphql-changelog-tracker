@@ -2,6 +2,8 @@
 
 Tracks the Platform API (gateway) GraphQL schema over time across three **modes**: **Cloud**, **SprintUpdate**, and **OnPrem**. Three GitHub Actions do the work — capture snapshots, turn them into changelogs, and publish a web page — all orchestrating the generic scripts in [`../Scripts`](../Scripts). All service-specific values live in the workflows; the scripts stay generic.
 
+> **Octopart:** the same three workflows also run an **Octopart** mode (Octopart API, `https://api.nexar.com/graphql/`, daily at 07:00 UTC), stored under [`../OctopartApi`](../OctopartApi) with its own bounded-context rules — see [`../OctopartApi/README.md`](../OctopartApi/README.md). This document covers the Platform API modes.
+
 > **OnPrem** has no public endpoint, so it is **not snapshotted**. Its changelogs are produced from two schema files committed manually (see Change tracking).
 
 ## Folder layout
@@ -88,6 +90,47 @@ Each entry's heading on the published page is derived from the **changelog file 
 | **OnPrem** | `gateway-changelog-<ver>-<oldDate>-to-<ver>-<newDate>.md` | version + date interval — `1.6 (26/09/2026) - 1.7 (01/12/2026)` |
 
 Cloud (daily) and SprintUpdate (fortnightly — named with the interval via the tracker's `-IntervalName`) get these names automatically. **OnPrem is not snapshotted**, so when you run the tracker manually for OnPrem, encode the versions in the name yourself — pass `changelog_name` like `gateway-changelog-1.6-2026-09-26-to-1.7-2026-12-01` (or name the two provided schema files `<version>-<date>`, e.g. `gateway-snapshot-1.6-2026-09-26.graphql`, and the from–to name is derived). If no version is present, the page falls back to the plain date interval.
+
+## Bounded contexts
+
+Each changelog groups changes by **bounded context**, then by change kind (Query, Mutation, Types, Fields, …). The Platform API rules (`TYPE_RULES` / `OP_RULES` in [`../Scripts/generateSchemaDiff.ps1`](../Scripts/generateSchemaDiff.ps1)) are the **default** rule set (`-RuleSet PlatformApi`) and apply to all three Platform API modes (Cloud, SprintUpdate, OnPrem). The Octopart API has its own separate list — see [`../OctopartApi/README.md`](../OctopartApi/README.md).
+
+A change is classified by its **operation name** (for `Query.*` / `Mutation.*` / `Subscription.*` paths) or by its **type name** (first path segment) otherwise. Directives always go to **Common**.
+
+| Bounded context | What goes under it | Operations | Types |
+|---|---|---|---|
+| **Procurement** | BOMs and costed BOMs. | `bom*` | `CostedBoms*`, `Bom*` |
+| **Collaboration** | Design annotations. | `desAnnotation*` | `DesAnnotation*` |
+| **Insights** | Workspace insights. | `desWorkspaceIns*` | `DesWorkspaceIns*` |
+| **Platform** | Workspace teams, groups and users, project guests, profiles; all other `Glo*` / `App*` / `Sol*` items (incl. `SolBld`), platform, tokens, ping. | `desWorkspaceTeam*`, `desWorkspaceGroup*`, `desWorkspaceUser*`; `glo*`, `global*`, `app*`, `ping`, `platform*`, `sol*` | `DesWorkspaceTeam*`, `DesWorkspaceGroup*`, `DesWorkspaceUser*`, `DesProjectGuest*`, `DesProfile*`; `Glo*`, `App*`, `Platform*`, `TokenQueries*`, `Sol*` |
+| **Design** | Design data, rule checks, comparisons; **catch-all for every remaining `des*` / `Des*`**. | `desDesignData*`, `desRuleCheck*`, `desComparison*`, `desCompare*`; remaining `des*` | `DesDesignData*`, `DesRuleCheck*`, `DesComparison*`, `Design*`, `Rule*`, `LatestGeneration*`; remaining `Des*` |
+| **Library Management** | Parts and part search. | `desPart*`, `desSearch*`, `desPermissionsById` | `DesPart*`, `DesSearch*` |
+| **Customization** | Customization and scripting (`GloCus`, `GloScr`). | `gloCus*`, `gloScr*` | `GloCus*`, `GloScr*` |
+| **Supply** | **Catch-all for every remaining `sup*` / `Sup*`.** | remaining `sup*` | remaining `Sup*` |
+| **System Design** | System design (`SysEsd`, `SysSdm`, `SysLib`). | `sysEsd*`, `sysSdm*`, `sysLib*` | `SysEsd*`, `SysSdm*`, `SysLib*` |
+| **Requirements** | Requirements. | `requirements*` | `Requirements*` |
+| **Renesas (preview)** | Software projects and Renesas preview APIs (`Rsa`, `Dm`, `Sft`). | `supSoftwareProject*`; `rsa*`, `sft*`, `dm*` | `SupSoftwareProject*`; `Rsa*`, `Dm*`, `Sft*` |
+| **Common** | Fallback for anything unmatched. | anything unmatched | anything unmatched, all directives |
+
+### Rule order
+
+Rules are tried top to bottom and the **first match wins**. Matching is **case-insensitive**, prefix-only. Some contexts appear at more than one position because a specific rule must come before a broader catch-all:
+
+1. **Procurement**
+2. **Collaboration** — before the `Des*` catch-all.
+3. **Insights** — before the `Des*` catch-all.
+4. **Platform** (workspace / user `Des*` items) — before the `Des*` catch-all.
+5. **Design** (design data, rule checks, comparisons)
+6. **Library Management** — before the `Des*` catch-all.
+7. **Design** — catch-all for remaining `des*` / `Des*`.
+8. **Customization** — before the `Glo*` catch-all.
+9. **Platform** — remaining `Glo*` / `App*` / `Platform` / `TokenQueries` / `Sol*` and `glo*` / `global*` / `app*` / `ping` / `platform*` / `sol*`.
+10. **Renesas (preview)** (`SupSoftwareProject*` / `supSoftwareProject*`) — before the `Sup*` catch-all.
+11. **Supply** — catch-all for remaining `sup*` / `Sup*`.
+12. **System Design**
+13. **Requirements**
+14. **Renesas (preview)** (`Rsa*` / `Dm*` / `Sft*`)
+15. **Common** — anything unmatched.
 
 ## Committing to the protected `main` branch
 

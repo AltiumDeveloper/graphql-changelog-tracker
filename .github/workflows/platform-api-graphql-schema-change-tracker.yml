@@ -5,6 +5,7 @@ run-name: >-
   Changelog — ${{ inputs.mode
     || (contains(github.event.workflow_run.display_title, 'SprintUpdate') && 'SprintUpdate')
     || (contains(github.event.workflow_run.display_title, 'OnPrem') && 'OnPrem')
+    || (contains(github.event.workflow_run.display_title, 'Octopart') && 'Octopart')
     || 'Cloud' }}
 
 on:
@@ -19,7 +20,7 @@ on:
       mode:
         description: 'Which environment to diff'
         type: choice
-        options: [Cloud, OnPrem, SprintUpdate]
+        options: [Cloud, Octopart, OnPrem, SprintUpdate]
         default: Cloud
       old_snapshot:
         description: 'Old (previous) schema file for a manual run — a bare name of a file committed under the mode''s Snapshots/OnDemand folder (e.g. PlatformApi/OnPrem/Snapshots/OnDemand or PlatformApi/SprintUpdate/Snapshots/OnDemand), or a full path. REQUIRED for OnPrem; optional for Cloud/SprintUpdate (blank on a chained run auto-picks the previous snapshot).'
@@ -84,12 +85,27 @@ jobs:
             $title = $env:GH_UP_TITLE
             if     ($title -match 'SprintUpdate') { $mode = 'SprintUpdate' }
             elseif ($title -match 'OnPrem')       { $mode = 'OnPrem' }
+            elseif ($title -match 'Octopart')     { $mode = 'Octopart' }
             else                                  { $mode = 'Cloud' }
           } else {
             $mode = $env:GH_INPUT_MODE
           }
 
+          # Bounded-context rules for the changelog, and the date (if any) where the
+          # snapshot series switches source and must not be diffed across.
+          $ruleSet  = 'PlatformApi'
+          $boundary = ''
+
           switch ($mode) {
+            'Octopart' {
+              # Same flow as Cloud, under OctopartApi/. Live captures start 2026-12-16; that
+              # first live snapshot is never diffed against an earlier one (source boundary,
+              # like Cloud's 2026-09-24 — see OctopartApi/README.md).
+              if ($chained) { $snap = 'OctopartApi/Snapshots/Scheduled'; $log = 'OctopartApi/Changelogs/Scheduled' }
+              else          { $snap = 'OctopartApi/Snapshots/OnDemand';  $log = 'OctopartApi/Changelogs/OnDemand' }
+              $ruleSet  = 'Octopart'
+              $boundary = '2026-12-16'
+            }
             'Cloud' {
               if ($chained) { $snap = 'PlatformApi/Cloud/Snapshots/Scheduled'; $log = 'PlatformApi/Cloud/Changelogs/Scheduled' }
               else          { $snap = 'PlatformApi/Cloud/Snapshots/OnDemand';  $log = 'PlatformApi/Cloud/Changelogs/OnDemand' }
@@ -120,7 +136,7 @@ jobs:
           # the page shows only the change sections.
           $includeSummary = $false
           # Where this mode's published web page lives.
-          $pub = "PlatformApi/$mode/Changelogs/Published"
+          $pub = if ($mode -eq 'Octopart') { 'OctopartApi/Changelogs/Published' } else { "PlatformApi/$mode/Changelogs/Published" }
           # Folder(s) the published page is built from. SprintUpdate merges Scheduled +
           # OnDemand so an approved manual fallback changelog also appears on the page.
           $pubsrc = if ($mode -eq 'SprintUpdate') { 'PlatformApi/SprintUpdate/Changelogs/Scheduled PlatformApi/SprintUpdate/Changelogs/OnDemand' } else { $log }
@@ -133,6 +149,8 @@ jobs:
           "pub=$pub"             | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           "pubsrc=$pubsrc"       | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           "includeSummary=$($includeSummary.ToString().ToLower())" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "ruleSet=$ruleSet"     | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "boundary=$boundary"   | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
       # Authenticate as the bypass app so the changelog/page commits can push to the
       # protected main branch (see snapshot workflow). App must be in the bypass allowlist.
@@ -173,6 +191,8 @@ jobs:
           -NewSnapshot '${{ inputs.new_snapshot }}'
           -ChangelogName '${{ inputs.changelog_name }}'
           -IncludeSummary:${{ steps.cfg.outputs.includeSummary == 'true' && '$true' || '$false' }}
+          -RuleSet '${{ steps.cfg.outputs.ruleSet }}'
+          -SourceBoundaryDate '${{ steps.cfg.outputs.boundary }}'
           ${{ steps.cfg.outputs.mode == 'SprintUpdate' && '-IntervalName' || '' }}
 
       # Commit only when the changelog has at least one change.

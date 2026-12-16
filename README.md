@@ -8,6 +8,11 @@ There are two scripts:
 
 A **GitHub Action** runs the snapshot capture on a schedule and on demand — see the _Use case_ at the end of section 1.
 
+Two APIs are tracked, with the same workflows and scripts:
+
+- **Platform API** (Altium 365) — modes Cloud, SprintUpdate, OnPrem; see [`PlatformApi/README.md`](PlatformApi/README.md).
+- **Octopart API** — mode Octopart (`https://api.nexar.com/graphql/`, daily), grouped with its own bounded-context rules (`generateSchemaDiff.ps1 -RuleSet Octopart`); see [`OctopartApi/README.md`](OctopartApi/README.md).
+
 ## 1. Capturing schema snapshots
 
 `Scripts/takeSchemaSnapshot.ps1` downloads a live GraphQL endpoint's schema as SDL (it requests the endpoint's `?sdl`) and saves a point-in-time snapshot (`.graphql`). Files are named `<Name>-snapshot-<stamp>`, and the script can skip storing a capture identical to the previous one. It's pure PowerShell — no Node or other dependencies.
@@ -174,7 +179,7 @@ The `platform-api-graphql-schema-change-tracker` GitHub Action turns Platform AP
 node Scripts/build-changelog-site.mjs <mode> <outputDir> <inputDir> [<inputDir> ...]
 ```
 
-The GitHub Action calls this automatically after each diff run. You can also run it locally after adding or editing `.md` files.
+The GitHub Action calls this automatically after each diff run. You can also run it locally after adding or editing `.md` files. `<mode>` sets the page title: `Cloud` → *Altium 365 API*, `SprintUpdate` → *Platform API — Sprint Update*, `Octopart` → *Octopart API*, anything else → *Platform API — &lt;mode&gt;*.
 
 ## 4. Backfilling historical snapshots and changelogs
 

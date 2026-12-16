@@ -34,6 +34,13 @@
 
 .PARAMETER IncludeSummary
     Passed through to generateSchemaDiff.ps1 to show/hide the summary table.
+
+.PARAMETER RuleSet
+    Passed through to generateSchemaDiff.ps1 (PlatformApi default | Octopart).
+
+.PARAMETER SourceBoundaryDate
+    Automated mode: a snapshot date that is never diffed against the snapshot before it
+    (where the series switches source). Default: none.
 #>
 param(
     [Parameter(Mandatory = $true)]  [string]$Name,
@@ -45,7 +52,13 @@ param(
     [Parameter(Mandatory = $false)] [bool]$IncludeSummary = $true,
     # Name an automated changelog with the interval "<oldDate>-to-<newDate>" instead of
     # just the new date, so the published page can show the diffed range (e.g. SprintUpdate).
-    [Parameter(Mandatory = $false)] [switch]$IntervalName
+    [Parameter(Mandatory = $false)] [switch]$IntervalName,
+    # Bounded-context rule set passed to generateSchemaDiff.ps1 (PlatformApi | Octopart).
+    [Parameter(Mandatory = $false)] [ValidateSet('PlatformApi', 'Octopart')] [string]$RuleSet = 'PlatformApi',
+    # Automated mode: never diff INTO this snapshot date (yyyy-MM-dd) — use where the series
+    # switches source (e.g. git-history backfill → live endpoint), since diffing across the
+    # switch reports spurious changes. Default '' = no boundary.
+    [Parameter(Mandatory = $false)] [string]$SourceBoundaryDate = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -101,7 +114,7 @@ if ($OldSnapshot -and $NewSnapshot) {
     Write-Host "  Old : $oldPath"
     Write-Host "  New : $newPath"
     Write-Host "  Out : $changelog"
-    & $changelogScript -OldSchema $oldPath -NewSchema $newPath -OutputFile $changelog -IncludeSummary:$IncludeSummary
+    & $changelogScript -OldSchema $oldPath -NewSchema $newPath -OutputFile $changelog -IncludeSummary:$IncludeSummary -RuleSet $RuleSet
     $diffExit = $LASTEXITCODE
 }
 else {
@@ -124,6 +137,13 @@ else {
         Set-Output 'changelog' ''; Set-Output 'changed' 'false'; exit 0
     }
 
+    # Source switch: the newest snapshot is the first from a new source — don't diff it
+    # against the old source (later snapshots diff against it normally).
+    if ($SourceBoundaryDate -and $newest.Date -eq $SourceBoundaryDate) {
+        Write-Host "Newest snapshot ($($newest.Date)) is the source boundary — not diffed."
+        Set-Output 'changelog' ''; Set-Output 'changed' 'false'; exit 0
+    }
+
     # Daily series → name by the new date; interval series (e.g. SprintUpdate) → name
     # "<oldDate>-to-<newDate>" so the published page can show the diffed range.
     $stamp = if ($IntervalName) { "$($baseline.Date)-to-$($newest.Date)" } else { "$($newest.Date)" }
@@ -137,7 +157,7 @@ else {
     Write-Host "  Baseline : $($baseline.File.FullName) (day $($baseline.Date))"
     Write-Host "  Newest   : $($newest.File.FullName) (day $($newest.Date))"
     Write-Host "  Out      : $changelog"
-    & $changelogScript -OldSchema $baseline.File.FullName -NewSchema $newest.File.FullName -OutputFile $changelog -IncludeSummary:$IncludeSummary
+    & $changelogScript -OldSchema $baseline.File.FullName -NewSchema $newest.File.FullName -OutputFile $changelog -IncludeSummary:$IncludeSummary -RuleSet $RuleSet
     $diffExit = $LASTEXITCODE
 }
 
