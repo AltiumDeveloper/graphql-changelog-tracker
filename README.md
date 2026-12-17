@@ -183,14 +183,18 @@ The GitHub Action calls this automatically after each diff run. You can also run
 
 ## 4. Backfilling historical snapshots and changelogs
 
-`Scripts/backfill-snapshots.sh` and `Scripts/backfill-changelogs.ps1` are **one-off scripts** used to populate historical data. They have already been run to backfill Cloud snapshots and changelogs from 2024-12-20 through 2026-09-11. There is no need to run them again under normal circumstances.
+`Scripts/backfill-snapshots.sh` and `Scripts/backfill-changelogs.ps1` are **one-off scripts** used to populate historical data. They have already been run to backfill **Cloud** (fusion-gateway, from 2024-12-20) and **Octopart** (nexar-gateway, from 2025-01-01) snapshots and changelogs. There is no need to run them again under normal circumstances.
 
-- **`backfill-snapshots.sh`** — extracts historical schema snapshots from the fusion-gateway git history for a date range, saving one snapshot per day (last commit of that day). Accepts the fusion-gateway checkout path as an optional first argument; defaults to a `fusion-gateway` folder next to this repo (`../fusion-gateway`).
-- **`backfill-changelogs.ps1`** — generates changelog `.md` files for every consecutive snapshot pair that doesn't yet have one, skipping pairs where no changes were detected.
+- **`backfill-snapshots.sh [REPO] [SCHEMA_FILE] [SNAPSHOT_DIR] [SINCE] [UNTIL] [REF]`** — extracts historical schema snapshots from a schema file's git history for a date range, saving one snapshot per day (last commit of that day). It follows renames, reading each commit's file under the name it had at that commit (e.g. the Cloud file was `SchemaTest.A365Changes.verified.graphql` before 2025-09-09). Every argument is optional and defaults to the Cloud backfill (`../fusion-gateway`, `SchemaTest.A365Prod.Changes.verified.graphql`, `PlatformApi/Cloud/Snapshots/Scheduled`, 2024-12-20 → 2026-09-17, the checked-out branch). Runs on bash 3.2+ (incl. macOS).
+- **`backfill-changelogs.ps1`** — generates changelog `.md` files for every consecutive snapshot pair that doesn't yet have one, skipping pairs where no changes were detected. Defaults target Cloud; for another series pass `-SnapshotDir`, `-ChangelogDir`, `-RuleSet` (`PlatformApi` default, or `Octopart`) and `-SourceBoundaryDate` (default: the Cloud boundary below).
+
+The Octopart arguments are in [`OctopartApi/README.md`](OctopartApi/README.md).
 
 **Source boundary (2026-09-17 → 2026-09-24):** the backfill sourced snapshots from the fusion-gateway test file, while the live series is captured from the running gateway. Diffing across this boundary produces ~395 spurious directive changes reflecting the source switch, not real API changes. `backfill-changelogs.ps1` permanently skips the 2026-09-24 pair for this reason. The published changelog therefore has a gap from 17-Sep-2026 to 29-Sep-2026 (the first valid live-to-live diff).
 
-If the backfill ever needs to be re-run from scratch (e.g. the snapshot directory is lost), delete the affected snapshots, update the date range in `backfill-snapshots.sh`, and run both scripts in order.
+Octopart has the same kind of boundary at **2026-12-16** (git-history backfill → live `api.nexar.com` endpoint): the backfill was run with `-SourceBoundaryDate 2026-12-16`, and the change-tracker workflow passes the same date to `generateChangelogFromSnapshots.ps1` so the daily run never diffs across it.
+
+If a backfill ever needs to be re-run from scratch (e.g. the snapshot directory is lost), delete the affected snapshots and run both scripts in order with that mode's arguments (date range etc.).
 
 ## 5. Restructuring existing changelog files
 

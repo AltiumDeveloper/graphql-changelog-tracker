@@ -1,0 +1,28 @@
+# gateway-changelog-16-Oct-2026
+
+## ✅ Non-Breaking Changes (10)
+
+### Eval Kit
+
+#### Input / Payload
+
+- Input field 'toolchainId' of type 'String' was added to input object type 'SupEvalKitSoftwareProjectCompatibleEvalKitProjectSourceInput'
+- Input field 'toolchainVersion' of type 'String' was added to input object type 'SupEvalKitSoftwareProjectCompatibleEvalKitProjectSourceInput'
+
+### Supply Software Project
+
+#### Types
+
+- Type 'SupSoftwareProjectToolchain' was added
+
+#### Fields
+
+- Field 'name' was added to object type 'SupSoftwareProjectToolchain'
+- Field 'supportedVersions' was added to object type 'SupSoftwareProjectToolchain'
+- Field 'toolchainId' was added to object type 'SupSoftwareProjectToolchain'
+- Field 'SupSoftwareProjectToolchain.toolchainId' is deprecated
+- Directive 'deprecated' was added to 'SupSoftwareProjectToolchain.toolchainId'
+- Field 'toolchain' was added to object type 'SupSoftwareProjectEvalKitProjectSource'
+- Field 'toolchainVersion' was added to object type 'SupSoftwareProjectEvalKitProjectSource'
+
+

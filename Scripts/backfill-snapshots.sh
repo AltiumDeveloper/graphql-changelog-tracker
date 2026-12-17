@@ -1,22 +1,45 @@
 #!/usr/bin/env bash
-# Extracts historical snapshots from fusion-gateway git history.
-# For each distinct date from 2024-12-20 to 2026-09-17, saves the last commit
-# of that day's schema file as a snapshot in the Scheduled snapshots directory.
+# Extracts historical snapshots from a schema file's git history.
+# For each distinct date in [SINCE, UNTIL], saves the last commit of that day's
+# schema file as a snapshot in the snapshot directory.
+#
+# Usage: backfill-snapshots.sh [REPO] [SCHEMA_FILE] [SNAPSHOT_DIR] [SINCE] [UNTIL] [REF]
+# Every argument is optional; the defaults are the Cloud (fusion-gateway) backfill:
+#   REPO          ../fusion-gateway (next to this repo)
+#   SCHEMA_FILE   Nexar.Gateway.Test/Nexar.Test/SchemaTest.A365Prod.Changes.verified.graphql
+#   SNAPSHOT_DIR  PlatformApi/Cloud/Snapshots/Scheduled
+#   SINCE/UNTIL   2024-12-20 / 2026-09-17
+#   REF           HEAD (the checked-out branch)
+# Octopart example:
+#   Scripts/backfill-snapshots.sh ../nexar-gateway \
+#     Nexar.Gateway.Test/Nexar.Test/SchemaTest.Changes.verified.graphql \
+#     OctopartApi/Snapshots/Scheduled 2024-12-20 2026-12-15 main
 set -euo pipefail
 
-FUSION_GATEWAY="${1:-"$(dirname "$0")/../../fusion-gateway"}"
-SCHEMA_FILE="Nexar.Gateway.Test/Nexar.Test/SchemaTest.A365Prod.Changes.verified.graphql"
-SNAPSHOT_DIR="$(cd "$(dirname "$0")" && pwd)/../PlatformApi/Cloud/Snapshots/Scheduled"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+REPO="${1:-"$SCRIPT_DIR/../../fusion-gateway"}"
+SCHEMA_FILE="${2:-Nexar.Gateway.Test/Nexar.Test/SchemaTest.A365Prod.Changes.verified.graphql}"
+SNAPSHOT_DIR="${3:-"$SCRIPT_DIR/../PlatformApi/Cloud/Snapshots/Scheduled"}"
+SINCE="${4:-2024-12-20}"
+UNTIL="${5:-2026-09-17}"
+REF="${6:-HEAD}"
 
-# Get date→commit pairs from main only (--first-parent), dates normalised to UTC.
+mkdir -p "$SNAPSHOT_DIR"
+
+# Get date→commit pairs from REF only (--first-parent), dates normalised to UTC.
 # git log is newest-first, so the first occurrence per UTC date = last commit of that day.
-# Output format: "<hash> <date>" sorted ascending by date.
-echo "Reading git history from fusion-gateway..."
+# --follow tracks the file across renames and --name-only gives its path AT each
+# commit, so commits from before a rename are read under the old name.
+# Output format: "<hash> <date> <path>" sorted ascending by date.
+echo "Reading git history from $REPO ($REF)..."
 
-mapfile -t PAIRS < <(
-  TZ=UTC git -C "$FUSION_GATEWAY" log --first-parent --follow --format="%H %cd" --date=format:%Y-%m-%d -- "$SCHEMA_FILE" \
-  | awk '!seen[$2]++ {print $1, $2}' \
-  | sort -k2
+# (while-read instead of mapfile so it also runs on bash 3.2, e.g. macOS)
+PAIRS=()
+while IFS= read -r line; do PAIRS+=("$line"); done < <(
+  TZ=UTC git -C "$REPO" log "$REF" --first-parent --follow --name-only --format="@@%H %cd" --date=format:%Y-%m-%d -- "$SCHEMA_FILE" \
+  | awk '/^@@/ { split(substr($0, 3), a, " "); h = a[1]; d = a[2]; next }
+         NF && h != "" { if (!seen[d]++) print h, d, $0; h = "" }' \
+  | sort -k2,2
 )
 
 extracted=0
@@ -24,10 +47,12 @@ skipped=0
 
 for pair in "${PAIRS[@]}"; do
   commit="${pair%% *}"
-  date="${pair##* }"
+  rest="${pair#* }"
+  date="${rest%% *}"
+  path="${rest#* }"
 
-  # Filter: 2024-12-20 through 2026-09-17
-  if [[ "$date" < "2024-12-20" ]] || [[ "$date" > "2026-09-17" ]]; then
+  # Filter: SINCE through UNTIL
+  if [[ "$date" < "$SINCE" ]] || [[ "$date" > "$UNTIL" ]]; then
     continue
   fi
 
@@ -41,7 +66,7 @@ for pair in "${PAIRS[@]}"; do
   echo "  extract $date ($commit)"
   tmp="$snapshot.tmp"
   trap 'rm -f "$tmp"' EXIT
-  git -C "$FUSION_GATEWAY" show "${commit}:${SCHEMA_FILE}" > "$tmp"
+  git -C "$REPO" show "${commit}:${path}" > "$tmp"
   mv "$tmp" "$snapshot"
   trap - EXIT
   (( ++extracted ))

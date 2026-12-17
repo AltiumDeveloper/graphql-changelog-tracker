@@ -2,15 +2,17 @@
 
 Tracks the **Octopart API** GraphQL schema over time and publishes a changelog page. It works exactly like the Platform API **Cloud** mode — same workflows, same scripts — with Octopart values: the live endpoint **`https://api.nexar.com/graphql/`** is snapshotted daily, diffed against the previous snapshot, and the page is rebuilt when something changed.
 
+**History (backfill):** from **1 January 2025** up to 15-Dec-2026, taken from the git history of the schema file committed in `nexar-gateway` (`Nexar.Gateway.Test/Nexar.Test/SchemaTest.Changes.verified.graphql`, `main`). The baseline `gateway-snapshot-2024-12-20.graphql` is the file as it stood at the start of 2025, so the first changelog (09-Jan-2025) shows the first change of 2025.
+
 ## Folder layout
 
 ```
 OctopartApi/
 ├── Snapshots/
-│   ├── Scheduled/      # daily live captures (date-stamped), from 2026-12-16
+│   ├── Scheduled/      # backfill (git history, ≤ 2026-12-15) + daily live captures (≥ 2026-12-16)
 │   └── OnDemand/       # manual captures (date+time-stamped)
 └── Changelogs/
-    ├── Scheduled/      # from daily chained runs
+    ├── Scheduled/      # from the backfill and daily chained runs
     ├── OnDemand/       # from manual runs
     └── Published/      # generated HTML page (index.html, title "Octopart API")
 ```
@@ -31,9 +33,27 @@ No access to `nexar-gateway` is needed for daily tracking — only the public en
 
 Days with no reportable change (e.g. description-only) produce no changelog, and the page skips entries without content.
 
-### Source boundary (2026-12-16)
+### Source boundary (2026-12-15 → 2026-12-16)
 
-The first live snapshot (2026-12-16) is never diffed against an earlier snapshot: the change tracker passes `-SourceBoundaryDate 2026-12-16`. This is similar to Cloud's cut-off at 2026-09-24: snapshots taken from `nexar-gateway`'s test schema file omit the directive annotations (`@source`, `@delegate`, `@authorize`, …) that the live SDL includes, so diffing one against a live snapshot would report ~2,100 "directive added" changes with no real type or field difference. From 2026-12-17 on, live snapshots are diffed against live snapshots.
+The backfill comes from the `nexar-gateway` test file, while daily snapshots come from the live endpoint. The live SDL carries ~2,100 directive annotations (`@source`, `@delegate`, `@authorize`, `@RequireAny`, …) that the test file doesn't — no type or field differences. Diffing across the switch would report them all as changes, so **no diff ever crosses 2026-12-16** (the first live snapshot is never diffed against a git-history one): the change tracker passes `-SourceBoundaryDate 2026-12-16`, and the backfill used the same date. From 2026-12-17 on, live snapshots are diffed against live snapshots. The published page therefore has a one-time gap between 15-Dec-2026 and the first live-to-live change. (Cloud has the same kind of boundary at 2026-09-24.)
+
+## Backfill (one-off, already done)
+
+Same scripts as the Cloud backfill, with Octopart arguments:
+
+```bash
+# from the repo root; nexar-gateway cloned next to this repo
+Scripts/backfill-snapshots.sh ../nexar-gateway \
+  Nexar.Gateway.Test/Nexar.Test/SchemaTest.Changes.verified.graphql \
+  OctopartApi/Snapshots/Scheduled 2024-12-20 2026-12-15 main
+```
+```powershell
+./Scripts/backfill-changelogs.ps1 -SnapshotDir OctopartApi/Snapshots/Scheduled `
+    -ChangelogDir OctopartApi/Changelogs/Scheduled -RuleSet Octopart -SourceBoundaryDate 2026-12-16
+node Scripts/build-changelog-site.mjs Octopart OctopartApi/Changelogs/Published OctopartApi/Changelogs/Scheduled
+```
+
+Days with no reportable change (e.g. description-only, or a same-day commit + revert) produce no changelog, and the page skips entries without content.
 
 ## Bounded contexts
 
