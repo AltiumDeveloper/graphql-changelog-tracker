@@ -12,7 +12,7 @@ on:
       mode:
         description: 'Which environment page to (re)build and publish'
         type: choice
-        options: [Cloud, OnPrem, SprintUpdate]
+        options: [Cloud, Octopart, OnPrem, SprintUpdate]
         default: Cloud
 
 # Allow the job to commit the generated page back to the repo
@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # Resolve mode → source changelog folder and the Published output folder.
-      # Cloud/SprintUpdate publish from Scheduled; OnPrem publishes from OnDemand.
+      # Cloud/Octopart/SprintUpdate publish from Scheduled; OnPrem publishes from OnDemand.
       - name: Resolve mode & config
         id: cfg
         shell: pwsh
@@ -44,9 +44,10 @@ jobs:
             'Cloud'        { $src = 'PlatformApi/Cloud/Changelogs/Scheduled' }
             'SprintUpdate' { $src = 'PlatformApi/SprintUpdate/Changelogs/Scheduled PlatformApi/SprintUpdate/Changelogs/OnDemand' }
             'OnPrem'       { $src = 'PlatformApi/OnPrem/Changelogs/OnDemand' }
+            'Octopart'     { $src = 'OctopartApi/Changelogs/Scheduled' }
             default        { Write-Error "Unknown mode: $mode"; exit 1 }
           }
-          $out = "PlatformApi/$mode/Changelogs/Published"
+          $out = if ($mode -eq 'Octopart') { 'OctopartApi/Changelogs/Published' } else { "PlatformApi/$mode/Changelogs/Published" }
 
           Write-Host "mode=$mode src=$src out=$out"
           "## Mode: $mode" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append

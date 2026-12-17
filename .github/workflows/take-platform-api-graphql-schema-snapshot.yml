@@ -4,6 +4,7 @@ name: Take Platform API GraphQL schema snapshot
 run-name: >-
   Snapshot — ${{ inputs.mode
     || (github.event.schedule == '0 13 * * 2' && 'SprintUpdate')
+    || (github.event.schedule == '0 7 * * *' && 'Octopart')
     || 'Cloud' }}
 
 on:
@@ -11,12 +12,13 @@ on:
     - cron: '0 6 * * *'   # daily 06:00 UTC         → Cloud
     - cron: '0 13 * * 2'   # every Tuesday 13:00 UTC → SprintUpdate (gated to every other;
                           # 13:00 so it never overlaps the 06:00 Cloud run on Tuesdays)
+    - cron: '0 7 * * *'   # daily 07:00 UTC         → Octopart
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Environment to snapshot on demand — Cloud, or SprintUpdate as a fallback if the scheduled sprint run was missed'
+        description: 'Environment to snapshot on demand — Cloud, Octopart, or SprintUpdate as a fallback if the scheduled sprint run was missed'
         type: choice
-        options: [Cloud, SprintUpdate]
+        options: [Cloud, Octopart, SprintUpdate]
         default: Cloud
 
 # Allow the job to commit the captured snapshot back to the repo
@@ -33,12 +35,13 @@ env:
 
 jobs:
   snapshot:
-    name: snapshot (${{ inputs.mode || (github.event.schedule == '0 13 * * 2' && 'SprintUpdate') || 'Cloud' }})
+    name: snapshot (${{ inputs.mode || (github.event.schedule == '0 13 * * 2' && 'SprintUpdate') || (github.event.schedule == '0 7 * * *' && 'Octopart') || 'Cloud' }})
     runs-on: ubuntu-latest
     steps:
       # Resolve mode → endpoint, target dir, filename stamp, and whether to proceed.
-      # Modes: Cloud (daily + on-demand) and SprintUpdate (every other Tuesday from
-      # 2026-09-29, scheduled only). OnPrem has no public endpoint, so it's not captured here.
+      # Modes: Cloud (daily + on-demand), Octopart (daily + on-demand) and SprintUpdate
+      # (every other Tuesday from 2026-09-29, scheduled only). OnPrem has no public
+      # endpoint, so it's not captured here.
       - name: Resolve mode & config
         id: cfg
         shell: pwsh
@@ -54,6 +57,8 @@ jobs:
             $mode = $env:GH_INPUT_MODE
           } elseif ($env:GH_SCHEDULE -eq '0 13 * * 2') {
             $mode = 'SprintUpdate'
+          } elseif ($env:GH_SCHEDULE -eq '0 7 * * *') {
+            $mode = 'Octopart'
           } else {
             $mode = 'Cloud'
           }
@@ -66,6 +71,11 @@ jobs:
               $endpoint  = 'https://eur.365.altium.com/api/graphql/'   # TODO: -> vars.CLOUD_GRAPHQL_ENDPOINT
               $sub       = if ($isSchedule) { 'Scheduled' } else { 'OnDemand' }
               $targetDir = "PlatformApi/Cloud/Snapshots/$sub"
+            }
+            'Octopart' {
+              $endpoint  = 'https://api.nexar.com/graphql/'
+              $sub       = if ($isSchedule) { 'Scheduled' } else { 'OnDemand' }
+              $targetDir = "OctopartApi/Snapshots/$sub"
             }
             'SprintUpdate' {
               $endpoint    = 'https://eur.365.altium.com/api/graphql/'   # TODO: -> vars.SPRINT_GRAPHQL_ENDPOINT

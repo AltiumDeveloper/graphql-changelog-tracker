@@ -22,7 +22,7 @@ if (!mode || !outputDir || inputDirs.length === 0) {
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const formatDate = (d) => { const [y, m, day] = d.split('-'); return `${day}-${MONTHS[+m-1]}-${y}`; }; // dd-MMM-yyyy
 const escapeHtml = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const MODE_DISPLAY = { Cloud: 'Altium 365 API', SprintUpdate: 'Platform API — Sprint Update' };
+const MODE_DISPLAY = { Cloud: 'Altium 365 API', SprintUpdate: 'Platform API — Sprint Update', Octopart: 'Octopart API' };
 const modeLabel = MODE_DISPLAY[mode] ?? `Platform API — ${mode}`;
 
 // Entry heading, derived from the file name per mode:

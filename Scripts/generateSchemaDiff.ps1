@@ -27,6 +27,10 @@
     Optional hashtable of extra headers to include when uploading via HTTP PUT.
     Example: @{ Authorization = "Bearer token123" }
 
+.PARAMETER RuleSet
+    Bounded-context rules used to group changes in the report. PlatformApi (default)
+    applies the Altium 365 / Platform API rules; Octopart applies the Octopart API rules.
+
 .EXAMPLE
     .\generateSchemaDiff.ps1 -OldSchema old.graphql -NewSchema new.graphql -OutputFile report.md
 
@@ -57,7 +61,11 @@ param(
     [string[]]$Rules = @("ignoreDescriptionChanges"),
 
     [Parameter(Mandatory = $false, HelpMessage = "Include the summary table (status/schemas/generated/rules) at the top. Shown by default; pass -IncludeSummary:`$false to hide it.")]
-    [bool]$IncludeSummary = $true
+    [bool]$IncludeSummary = $true,
+
+    [Parameter(Mandatory = $false, HelpMessage = "Bounded-context rule set used to group changes. PlatformApi (default) = Altium 365 / Platform API rules; Octopart = Octopart API rules.")]
+    [ValidateSet('PlatformApi', 'Octopart')]
+    [string]$RuleSet = 'PlatformApi'
 )
 
 # Exit codes: 0 = no breaking changes, 1 = breaking changes found (a verdict),
@@ -174,6 +182,46 @@ $script:OP_RULES = @(
     # Renesas (preview)
     @{ re = '^(rsa|sft|dm)';                                   ctx = 'Renesas (preview)' }
 )
+
+# ── Octopart API bounded-context rules (used only with -RuleSet Octopart) ─────
+# Kept as a separate list so the PlatformApi rules above are never affected.
+# First match wins. Every pattern is case-sensitive ((?-i)) and requires an
+# upper-case letter after the prefix, so e.g. 'Date…' never matches 'Dat' and
+# 'Map' never matches 'Man'. Anything unmatched falls through to 'Common'.
+# The five formal sup* contexts precede the Supply catch-all, and Procurement
+# (DatBom) precedes the Data Intelligence (Dat*) catch-all.
+$script:OCTOPART_TYPE_RULES = @(
+    @{ re = '(?-i)^Sup(PartFamily|PartGroup)';       ctx = 'Part Family' }
+    @{ re = '(?-i)^Sup(Ref[A-Z]|ReferenceDesign)';   ctx = 'Reference Design' }    # SupRefDesign*, SupRefPart, SupRefResource, …
+    @{ re = '(?-i)^SupSolutionTemplate';             ctx = 'Solution Template' }
+    @{ re = '(?-i)^SupEvalKit';                      ctx = 'Eval Kit' }
+    @{ re = '(?-i)^SupSoftwareProject';              ctx = 'Supply Software Project' }
+    @{ re = '(?-i)^Sup[A-Z]';                        ctx = 'Supply' }              # Sup* catch-all
+    @{ re = '(?-i)^DatBom';                          ctx = 'Procurement' }
+    @{ re = '(?-i)^I?Dat[A-Z]';                      ctx = 'Data Intelligence' }   # Dat* / IDat* catch-all
+    @{ re = '(?-i)^Des[A-Z]';                        ctx = 'Design' }
+    @{ re = '(?-i)^Man[A-Z]';                        ctx = 'Manufacturing' }
+    @{ re = '(?-i)^Adm[A-Z]';                        ctx = 'Admin' }
+)
+
+$script:OCTOPART_OP_RULES = @(
+    @{ re = '(?-i)^sup(PartFamily|PartGroup)';       ctx = 'Part Family' }
+    @{ re = '(?-i)^supRef[A-Z]';                     ctx = 'Reference Design' }    # supRefDesign*, supRefParts
+    @{ re = '(?-i)^supSolutionTemplate';             ctx = 'Solution Template' }
+    @{ re = '(?-i)^supEvalKit';                      ctx = 'Eval Kit' }
+    @{ re = '(?-i)^supSoftwareProject';              ctx = 'Supply Software Project' }
+    @{ re = '(?-i)^sup[A-Z]';                        ctx = 'Supply' }              # sup* catch-all
+    @{ re = '(?-i)^datBom';                          ctx = 'Procurement' }
+    @{ re = '(?-i)^dat[A-Z]';                        ctx = 'Data Intelligence' }   # dat* catch-all
+    @{ re = '(?-i)^des[A-Z]';                        ctx = 'Design' }
+    @{ re = '(?-i)^man[A-Z]';                        ctx = 'Manufacturing' }
+    @{ re = '(?-i)^adm[A-Z]';                        ctx = 'Admin' }
+)
+
+if ($RuleSet -eq 'Octopart') {
+    $script:TYPE_RULES = $script:OCTOPART_TYPE_RULES
+    $script:OP_RULES   = $script:OCTOPART_OP_RULES
+}
 
 function Get-BoundedContext([string]$path, [string]$changeType) {
     if (-not $path) { return 'Common' }
