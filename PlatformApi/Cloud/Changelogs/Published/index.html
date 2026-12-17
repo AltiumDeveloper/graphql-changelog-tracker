@@ -72,6 +72,318 @@
   <main><div class="wrap">
       <section class="year" id="year-2026">
         
+        <article class="entry" id="entry-2026-12-17">
+          <details open class="entry-d">
+            <summary><h3><a href="#entry-2026-12-17">17-Dec-2026</a></h3></summary>
+            <details open class="sect-d"><summary><h4>🔴 Breaking Changes (52)</h4></summary>
+<details open class="ctx-d"><summary><h5>Design</h5></summary>
+<details open class="kind-d"><summary><h6>Types</h6></summary>
+<ul>
+<li><span class="br">−</span> <span>Type <code>DesignDataCombinedErcCheckResult</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>DesignDataCombinedErcExecution</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>DesignDataComponentParameter_Preview</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>DesignDataComponent_Preview</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>DesignDataConfiguration_Preview</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>DesignDataCustomCheckConfigurationItem_Preview</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>DesignDataDifferentialPair_Preview</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>DesignDataGeneration</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>DesignDataGeneration_Preview</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>DesignDataLine_Preview</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>DesignDataLocation_Preview</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>DesignDataNetItem_Preview</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>DesignDataNetParameter_Preview</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>DesignDataNet_Preview</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>DesignDataPartParameter_Preview</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>DesignDataPart_Preview</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>DesignDataPinParameter_Preview</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>DesignDataPin_Preview</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>DesignDataRectangle_Preview</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>DesignDataRuleAttribute_Preview</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>DesignDataRule_Preview</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>DesignDataSchematicDocument_Preview</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>DesignDataVariant_Preview</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>DesignDataVariation_Preview</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>DesignData_Preview</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>LatestGenerationQueries</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>RuleCheckAggregateExecution_Preview</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>RuleCheckExecution_Preview</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>RuleViolationLocation</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>RuleViolationRectangle</code> was removed</span></li>
+<li><span class="br">−</span> <span>Type <code>RuleViolation_Preview</code> was removed</span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Fields</h6></summary>
+<ul>
+<li><span class="bc">Δ</span> <span>Field <code>DesignDataQueries.byDesignId</code> changed type from <code>DesignData_Preview</code> to <code>DesignData</code></span></li>
+<li><span class="bc">Δ</span> <span>Field <code>DesignDataQueries.byReleaseId</code> changed type from <code>DesignData_Preview</code> to <code>DesignData</code></span></li>
+<li><span class="bc">Δ</span> <span>Field <code>DesignDataQueries.byUploadId</code> changed type from <code>DesignData_Preview</code> to <code>DesignData</code></span></li>
+<li><span class="br">−</span> <span>Field <code>latestGeneration</code> (deprecated) was removed from object type <code>DesignPreviewQueries</code></span></li>
+<li><span class="br">−</span> <span>Field <code>latestGenerationByUploadId</code> (deprecated) was removed from object type <code>DesignPreviewQueries</code></span></li>
+<li><span class="bc">Δ</span> <span>Field <code>DesignPreviewQueries.ruleCheckAggregateResultsByDesignId</code> changed type from <code>RuleCheckAggregateExecution_Preview</code> to <code>RuleCheckAggregateExecution</code></span></li>
+<li><span class="bc">Δ</span> <span>Field <code>DesignPreviewQueries.ruleCheckAggregateResultsByReleaseId</code> changed type from <code>RuleCheckAggregateExecution_Preview</code> to <code>RuleCheckAggregateExecution</code></span></li>
+<li><span class="bc">Δ</span> <span>Field <code>DesignPreviewQueries.ruleCheckExecution</code> changed type from <code>RuleCheckExecution_Preview</code> to <code>RuleCheckExecution</code></span></li>
+<li><span class="bc">Δ</span> <span>Field <code>DesignPreviewQueries.ruleCheckExecutions</code> changed type from <code>[RuleCheckExecution_Preview]</code> to <code>[RuleCheckExecution]</code></span></li>
+<li><span class="bc">Δ</span> <span>Field <code>DesignPreviewQueries.ruleCheckExecutionsByDesignId</code> changed type from <code>[RuleCheckExecution_Preview!]</code> to <code>[RuleCheckExecution!]</code></span></li>
+<li><span class="bc">Δ</span> <span>Field <code>DesignPreviewQueries.ruleCheckExecutionsByReleaseId</code> changed type from <code>[RuleCheckExecution_Preview!]</code> to <code>[RuleCheckExecution!]</code></span></li>
+<li><span class="bc">Δ</span> <span>Field <code>DesignPreviewQueries.ruleCheckLatestExecution</code> changed type from <code>RuleCheckExecution_Preview</code> to <code>RuleCheckExecution</code></span></li>
+<li><span class="br">−</span> <span>Field <code>latestGeneration</code> was removed from object type <code>DesignQueries</code></span></li>
+<li><span class="br">−</span> <span>Field <code>ruleCheckExecution_Preview</code> (deprecated) was removed from object type <code>DesignRuleCheckExecuteOnUploadPayload</code></span></li>
+<li><span class="br">−</span> <span>Field <code>ruleCheckExecution_Preview</code> (deprecated) was removed from object type <code>DesignRuleCheckExecutePayload</code></span></li>
+<li><span class="bc">Δ</span> <span>Field <code>RuleCheckExecutionQueries.byDesignIdCombinedErc</code> changed type from <code>DesignDataCombinedErcExecution!</code> to <code>DesignCombinedErcExecution!</code></span></li>
+<li><span class="bc">Δ</span> <span>Field <code>RuleCheckExecutionQueries.byReleaseIdCombinedErc</code> changed type from <code>DesignDataCombinedErcExecution!</code> to <code>DesignCombinedErcExecution!</code></span></li>
+<li><span class="br">−</span> <span>Field <code>boundingRectangle</code> was removed from object type <code>RuleViolation</code></span></li>
+<li><span class="br">−</span> <span>Field <code>location</code> was removed from object type <code>RuleViolation</code></span></li>
+<li><span class="br">−</span> <span>Field <code>boundingRectangle</code> was removed from object type <code>RuleViolationRelatedObject</code></span></li>
+<li><span class="br">−</span> <span>Field <code>location</code> was removed from object type <code>RuleViolationRelatedObject</code></span></li>
+</ul>
+<hr>
+</details></details></details><details open class="sect-d"><summary><h4>⚠️ Dangerous Changes (1)</h4></summary>
+<details open class="ctx-d"><summary><h5>Design</h5></summary>
+<details open class="kind-d"><summary><h6>Fields</h6></summary>
+<ul>
+<li><span class="bc">Δ</span> <span>Directive <code>authorize</code> was removed from object <code>DesignPreviewQueries</code></span></li>
+</ul>
+<hr>
+</details></details></details><details open class="sect-d"><summary><h4>✅ Non-Breaking Changes (211)</h4></summary>
+<details open class="ctx-d"><summary><h5>Design</h5></summary>
+<details open class="kind-d"><summary><h6>Types</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Type <code>DesignBooleanHeuristic</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignBooleanHeuristic</code> has description <code>**Experimental** A value inferred from schematic data, together with the confidence in that inference.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignCombinedErcCheckResult</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignCombinedErcCheckResult</code> has description <code>**Experimental** Represents the result of a single ERC check.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignCombinedErcExecution</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignCombinedErcExecution</code> has description <code>**Experimental** Represents the combined custom and default ERC results for a design revision.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignComponent</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignComponent</code> has description <code>**Experimental** Represents a component in the design.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignComponentParameter</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignComponentParameter</code> has description <code>**Experimental** Represents a parameter associated with a component.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignConfiguration</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignConfiguration</code> has description <code>**Experimental** Represents the configuration settings for a design.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignCustomCheckConfigurationItem</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignCustomCheckConfigurationItem</code> has description <code>**Experimental** Represents a custom check configuration item in the design.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignData</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignData</code> has description <code>**Experimental** Represents the design data extracted from a design project.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignDifferentialPair</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignDifferentialPair</code> has description <code>**Experimental** Represents a differential pair and its associated positive and negative nets.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignNetRule</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignNetRule</code> has description <code>**Experimental** Represents a rule associated with a net.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignNetRuleAttribute</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignNetRuleAttribute</code> has description <code>**Experimental** Represents an attribute associated with a rule.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignPinParameter</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignPinParameter</code> has description <code>**Experimental** Represents a parameter associated with a pin.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignSchematicDocument</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignSchematicDocument</code> has description <code>**Experimental** Represents a schematic document in the design.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignSchematicModel</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignSchematicModel</code> has description <code>**Experimental**</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignSchematicNet</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignSchematicNet</code> has description <code>**Experimental** Represents a net (electrical connection) in the design.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignSchematicNetParameter</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignSchematicNetParameter</code> has description <code>**Experimental** Represents a parameter associated with a net.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignSchematicPin</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignSchematicPin</code> has description <code>**Experimental** Represents a pin on a component or part.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignStringHeuristic</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignStringHeuristic</code> has description <code>**Experimental** A value inferred from schematic data, together with the confidence in that inference.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignVariant</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignVariant</code> has description <code>**Experimental** Represents a project variant in the design.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>DesignVariation</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>DesignVariation</code> has description <code>**Experimental** Represents a variation applied to a component within a project variant.</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Arguments</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Argument <code>variantId: String</code> added to <code>DesignData.schematicModel</code></span></li>
+<li><span class="ba">+</span> <span>Argument <code>variantName: String</code> added to <code>DesignData.schematicModel</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Fields</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Field <code>confidence</code> was added to object type <code>DesignBooleanHeuristic</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>value</code> was added to object type <code>DesignBooleanHeuristic</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>DesignBooleanHeuristic</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>customRuleCheck</code> was added to object type <code>DesignCombinedErcCheckResult</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>name</code> was added to object type <code>DesignCombinedErcCheckResult</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>origin</code> was added to object type <code>DesignCombinedErcCheckResult</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>outcome</code> was added to object type <code>DesignCombinedErcCheckResult</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>ruleCheckType</code> was added to object type <code>DesignCombinedErcCheckResult</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>violations</code> was added to object type <code>DesignCombinedErcCheckResult</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>DesignCombinedErcCheckResult</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>designId</code> was added to object type <code>DesignCombinedErcExecution</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>results</code> was added to object type <code>DesignCombinedErcExecution</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>revisionId</code> was added to object type <code>DesignCombinedErcExecution</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>status</code> was added to object type <code>DesignCombinedErcExecution</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>DesignCombinedErcExecution</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>category</code> was added to object type <code>DesignComponent</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>comment</code> was added to object type <code>DesignComponent</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>description</code> was added to object type <code>DesignComponent</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>designator</code> was added to object type <code>DesignComponent</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>designComponentId</code> was added to object type <code>DesignComponent</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>document</code> was added to object type <code>DesignComponent</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>footprint</code> was added to object type <code>DesignComponent</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>group</code> was added to object type <code>DesignComponent</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>hierarchyPath</code> was added to object type <code>DesignComponent</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>isPassive</code> was added to object type <code>DesignComponent</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>libraryComponentId</code> was added to object type <code>DesignComponent</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>libraryComponentRevisionId</code> was added to object type <code>DesignComponent</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>mpn</code> was added to object type <code>DesignComponent</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>parameters</code> was added to object type <code>DesignComponent</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>pins</code> was added to object type <code>DesignComponent</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>pinsDefinitions</code> was added to object type <code>DesignComponent</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>type</code> was added to object type <code>DesignComponent</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>value</code> was added to object type <code>DesignComponent</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>DesignComponent</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>name</code> was added to object type <code>DesignComponentParameter</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>value</code> was added to object type <code>DesignComponentParameter</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>DesignComponentParameter</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>customChecks</code> was added to object type <code>DesignConfiguration</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>DesignConfiguration</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>customCheckId</code> was added to object type <code>DesignCustomCheckConfigurationItem</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>errorReportLevel</code> was added to object type <code>DesignCustomCheckConfigurationItem</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>name</code> was added to object type <code>DesignCustomCheckConfigurationItem</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>DesignCustomCheckConfigurationItem</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>configuration</code> was added to object type <code>DesignData</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>schematicModel</code> was added to object type <code>DesignData</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>schematics</code> was added to object type <code>DesignData</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>variants</code> was added to object type <code>DesignData</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>version</code> was added to object type <code>DesignData</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>DesignData</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>negativeNet</code> was added to object type <code>DesignDifferentialPair</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>positiveNet</code> was added to object type <code>DesignDifferentialPair</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>DesignDifferentialPair</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>attributes</code> was added to object type <code>DesignNetRule</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>name</code> was added to object type <code>DesignNetRule</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>DesignNetRule</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>name</code> was added to object type <code>DesignNetRuleAttribute</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>value</code> was added to object type <code>DesignNetRuleAttribute</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>DesignNetRuleAttribute</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>name</code> was added to object type <code>DesignPinParameter</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>value</code> was added to object type <code>DesignPinParameter</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>DesignPinParameter</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>documentId</code> was added to object type <code>DesignSchematicDocument</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>fileName</code> was added to object type <code>DesignSchematicDocument</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>parentDocuments</code> was added to object type <code>DesignSchematicDocument</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>DesignSchematicDocument</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>components</code> was added to object type <code>DesignSchematicModel</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>nets</code> was added to object type <code>DesignSchematicModel</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>DesignSchematicModel</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>diffPair</code> was added to object type <code>DesignSchematicNet</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>diffPairClasses</code> was added to object type <code>DesignSchematicNet</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>isPower</code> was added to object type <code>DesignSchematicNet</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>name</code> was added to object type <code>DesignSchematicNet</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>netClasses</code> was added to object type <code>DesignSchematicNet</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>netId</code> was added to object type <code>DesignSchematicNet</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>parameters</code> was added to object type <code>DesignSchematicNet</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>pins</code> was added to object type <code>DesignSchematicNet</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>rules</code> was added to object type <code>DesignSchematicNet</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>scope</code> was added to object type <code>DesignSchematicNet</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>DesignSchematicNet</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>name</code> was added to object type <code>DesignSchematicNetParameter</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>value</code> was added to object type <code>DesignSchematicNetParameter</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>DesignSchematicNetParameter</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>component</code> was added to object type <code>DesignSchematicPin</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>description</code> was added to object type <code>DesignSchematicPin</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>designator</code> was added to object type <code>DesignSchematicPin</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>direction</code> was added to object type <code>DesignSchematicPin</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>document</code> was added to object type <code>DesignSchematicPin</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>electricalType</code> was added to object type <code>DesignSchematicPin</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>fullName</code> was added to object type <code>DesignSchematicPin</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>functions</code> was added to object type <code>DesignSchematicPin</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>isNoConnect</code> was added to object type <code>DesignSchematicPin</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>name</code> was added to object type <code>DesignSchematicPin</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>net</code> was added to object type <code>DesignSchematicPin</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>number</code> was added to object type <code>DesignSchematicPin</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>parameters</code> was added to object type <code>DesignSchematicPin</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>pinId</code> was added to object type <code>DesignSchematicPin</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>propagationDelay</code> was added to object type <code>DesignSchematicPin</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>DesignSchematicPin</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>confidence</code> was added to object type <code>DesignStringHeuristic</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>value</code> was added to object type <code>DesignStringHeuristic</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>DesignStringHeuristic</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>variantId</code> was added to object type <code>DesignVariant</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>variantName</code> was added to object type <code>DesignVariant</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>variations</code> was added to object type <code>DesignVariant</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>DesignVariant</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>component</code> was added to object type <code>DesignVariation</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>kind</code> was added to object type <code>DesignVariation</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>noVariantComponent</code> was added to object type <code>DesignVariation</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>experimental</code> was added to object <code>DesignVariation</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>ruleChecks</code> was added to object type <code>RuleCheckAggregateExecution</code></span></li>
+<li><span class="bc">Δ</span> <span>Field <code>RuleCheckAggregateExecution.ruleChecks</code> is deprecated</span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>deprecated</code> was added to <code>RuleCheckAggregateExecution.ruleChecks</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>ruleChecks</code> was added to object type <code>RuleCheckExecution</code></span></li>
+<li><span class="bc">Δ</span> <span>Field <code>RuleCheckExecution.ruleChecks</code> is deprecated</span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>deprecated</code> was added to <code>RuleCheckExecution.ruleChecks</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>ruleDescription</code> was added to object type <code>RuleViolation</code></span></li>
+<li><span class="bc">Δ</span> <span>Field <code>RuleViolation.ruleDescription</code> is deprecated</span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>deprecated</code> was added to <code>RuleViolation.ruleDescription</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>ruleName</code> was added to object type <code>RuleViolation</code></span></li>
+<li><span class="bc">Δ</span> <span>Field <code>RuleViolation.ruleName</code> is deprecated</span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>deprecated</code> was added to <code>RuleViolation.ruleName</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>ruleNameWithVariant</code> was added to object type <code>RuleViolation</code></span></li>
+<li><span class="bc">Δ</span> <span>Field <code>RuleViolation.ruleNameWithVariant</code> is deprecated</span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>deprecated</code> was added to <code>RuleViolation.ruleNameWithVariant</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>ruleType</code> was added to object type <code>RuleViolation</code></span></li>
+<li><span class="bc">Δ</span> <span>Field <code>RuleViolation.ruleType</code> is deprecated</span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>deprecated</code> was added to <code>RuleViolation.ruleType</code></span></li>
+</ul>
+</details></details><details open class="ctx-d"><summary><h5>Platform</h5></summary>
+<details open class="kind-d"><summary><h6>✏️ Mutation</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Field <code>platformExplorerSetAspects</code> was added to object type <code>Mutation</code></span></li>
+<li><span class="ba">+</span> <span>Argument <code>input: PlatformExplorerSetAspectsInput!</code> added to <code>Mutation.platformExplorerSetAspects</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Types</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Type <code>PlatformExplorerSetAspectsPayload</code> was added</span></li>
+<li><span class="ba">+</span> <span>Type <code>SolGenericSolutionItem</code> was added</span></li>
+<li><span class="ba">+</span> <span>Type <code>PlatformExplorerAspectInput</code> was added</span></li>
+<li><span class="ba">+</span> <span>Type <code>PlatformExplorerAspectValueInput</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>PlatformExplorerAspectValueInput</code> has description <code>Exactly one of the fields; it also sets the type of the value. Numbers and amounts have at most 12 digits before the decimal point, and up to 6 decimals are kept.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>PlatformExplorerMoneyInput</code> was added</span></li>
+<li><span class="ba">+</span> <span>Type <code>PlatformExplorerSetAspectsInput</code> was added</span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Arguments</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Argument <code>includeItemsWithDedicatedFields: Boolean!</code> (with default value) added to <code>SolSolution.genericSolutionItems</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Fields</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Field <code>entityId</code> was added to object type <code>PlatformExplorerSetAspectsPayload</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>createdAt</code> was added to object type <code>SolGenericSolutionItem</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>description</code> was added to object type <code>SolGenericSolutionItem</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>entityType</code> was added to object type <code>SolGenericSolutionItem</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>id</code> was added to object type <code>SolGenericSolutionItem</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>itemGuid</code> was added to object type <code>SolGenericSolutionItem</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>modifiedAt</code> was added to object type <code>SolGenericSolutionItem</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>name</code> was added to object type <code>SolGenericSolutionItem</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>owner</code> was added to object type <code>SolGenericSolutionItem</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>previewUrl</code> was added to object type <code>SolGenericSolutionItem</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>tilePreviewUrl</code> was added to object type <code>SolGenericSolutionItem</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>url</code> was added to object type <code>SolGenericSolutionItem</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>genericSolutionItems</code> was added to object type <code>SolSolution</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>primaryEsdId</code> was added to object type <code>SolSolution</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>primaryHardwareProjectId</code> was added to object type <code>SolSolution</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Input / Payload</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Input field <code>computedAt</code> of type <code>DateTime!</code> was added to input object type <code>PlatformExplorerAspectInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>key</code> of type <code>String!</code> was added to input object type <code>PlatformExplorerAspectInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>requiredOperation</code> of type <code>String</code> was added to input object type <code>PlatformExplorerAspectInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>value</code> of type <code>PlatformExplorerAspectValueInput</code> was added to input object type <code>PlatformExplorerAspectInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>money</code> of type <code>PlatformExplorerMoneyInput</code> was added to input object type <code>PlatformExplorerAspectValueInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>number</code> of type <code>Decimal</code> was added to input object type <code>PlatformExplorerAspectValueInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>text</code> of type <code>String</code> was added to input object type <code>PlatformExplorerAspectValueInput</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>oneOf</code> was added to input object <code>PlatformExplorerAspectValueInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>amount</code> of type <code>Decimal!</code> was added to input object type <code>PlatformExplorerMoneyInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>currency</code> of type <code>String!</code> was added to input object type <code>PlatformExplorerMoneyInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>sortAmountUsd</code> of type <code>Decimal</code> was added to input object type <code>PlatformExplorerMoneyInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>aspects</code> of type <code>[PlatformExplorerAspectInput!]!</code> was added to input object type <code>PlatformExplorerSetAspectsInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>entityId</code> of type <code>ID!</code> was added to input object type <code>PlatformExplorerSetAspectsInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>primaryEsdId</code> of type <code>ID</code> was added to input object type <code>SolCreateSolutionInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>primaryHardwareProjectId</code> of type <code>ID</code> was added to input object type <code>SolCreateSolutionInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>primaryEsdId</code> of type <code>ID</code> was added to input object type <code>SolUpdateSolutionInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>primaryHardwareProjectId</code> of type <code>ID</code> was added to input object type <code>SolUpdateSolutionInput</code></span></li>
+</ul>
+</details></details></details>
+          </details>
+        </article>
         <article class="entry" id="entry-2026-12-15">
           <details open class="entry-d">
             <summary><h3><a href="#entry-2026-12-15">15-Dec-2026</a></h3></summary>
