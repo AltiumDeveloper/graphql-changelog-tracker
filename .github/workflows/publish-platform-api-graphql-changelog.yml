@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # Resolve mode → source changelog folder and the Published output folder.
-      # Cloud/SprintUpdate publish from Scheduled; OnPrem publishes from OnDemand.
+      # Cloud/Octopart/SprintUpdate publish from Scheduled; OnPrem publishes from OnDemand.
       - name: Resolve mode & config
         id: cfg
         shell: pwsh

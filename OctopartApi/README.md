@@ -15,6 +15,8 @@ OctopartApi/
     └── Published/      # generated HTML page (index.html, title "Octopart API")
 ```
 
+File names keep the shared `gateway-snapshot-*` / `gateway-changelog-*` prefix; the `OctopartApi/` folder identifies the series.
+
 ## Daily tracking (GitHub Actions)
 
 Octopart is a mode in the same three workflows as Cloud (see [`../PlatformApi/README.md`](../PlatformApi/README.md) for how they work):
@@ -22,7 +24,7 @@ Octopart is a mode in the same three workflows as Cloud (see [`../PlatformApi/RE
 | Workflow | Octopart behaviour |
 |---|---|
 | [`take-platform-api-graphql-schema-snapshot.yml`](../.github/workflows/take-platform-api-graphql-schema-snapshot.yml) | Daily cron **`0 7 * * *`** (07:00 UTC) and on-demand dispatch → downloads `https://api.nexar.com/graphql/?sdl` into `Snapshots/Scheduled` (cron, date-stamped) or `Snapshots/OnDemand` (dispatch, date+time). Unchanged captures are discarded (`-SkipIfUnchanged`). |
-| [`platform-api-graphql-schema-change-tracker.yml`](../.github/workflows/platform-api-graphql-schema-change-tracker.yml) | Chained after a successful scheduled Octopart snapshot: diffs the newest snapshot against the previous day's with the **Octopart bounded-context rules** (`-RuleSet Octopart`), commits the changelog and rebuilds/commits the page. Manual dispatch reads/writes the `OnDemand` folders. |
+| [`platform-api-graphql-schema-change-tracker.yml`](../.github/workflows/platform-api-graphql-schema-change-tracker.yml) | Chained after a successful scheduled Octopart snapshot: diffs the newest snapshot against the previous day's with the **Octopart bounded-context rules** (`-RuleSet Octopart`), commits the changelog and rebuilds/commits the page. Manual dispatch reads/writes the `OnDemand` folders and doesn't rebuild the page. |
 | [`publish-platform-api-graphql-changelog.yml`](../.github/workflows/publish-platform-api-graphql-changelog.yml) | Manual rebuild of the page from `Changelogs/Scheduled`. |
 
 No access to `nexar-gateway` is needed for daily tracking — only the public endpoint.

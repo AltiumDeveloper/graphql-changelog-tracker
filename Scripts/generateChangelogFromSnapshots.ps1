@@ -39,8 +39,8 @@
     Passed through to generateSchemaDiff.ps1 (PlatformApi default | Octopart).
 
 .PARAMETER SourceBoundaryDate
-    Automated mode: a snapshot date that is never diffed against the snapshot before it
-    (where the series switches source). Default: none.
+    Automated mode: the date the series switches source. A snapshot on or after it is
+    never diffed against one from before it. Default: none.
 #>
 param(
     [Parameter(Mandatory = $true)]  [string]$Name,
@@ -137,10 +137,10 @@ else {
         Set-Output 'changelog' ''; Set-Output 'changed' 'false'; exit 0
     }
 
-    # Source switch: the newest snapshot is the first from a new source — don't diff it
-    # against the old source (later snapshots diff against it normally).
-    if ($SourceBoundaryDate -and $newest.Date -eq $SourceBoundaryDate) {
-        Write-Host "Newest snapshot ($($newest.Date)) is the source boundary — not diffed."
+    # Source switch: never diff across the boundary (baseline from the old source, newest
+    # from the new one). Snapshots on both sides of it diff normally.
+    if ($SourceBoundaryDate -and $baseline.Date -lt $SourceBoundaryDate -and $newest.Date -ge $SourceBoundaryDate) {
+        Write-Host "Baseline ($($baseline.Date)) and newest ($($newest.Date)) are on opposite sides of the source boundary ($SourceBoundaryDate) — not diffed."
         Set-Output 'changelog' ''; Set-Output 'changed' 'false'; exit 0
     }
 

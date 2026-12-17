@@ -54,7 +54,7 @@ Within each mode, chained/scheduled runs use the `Scheduled` sub-folders and man
 [`platform-api-graphql-schema-change-tracker.yml`](../.github/workflows/platform-api-graphql-schema-change-tracker.yml) diffs two snapshots into a Markdown changelog and, when there's a change, rebuilds and commits that mode's web page **in the same run** (so publishing happens in-chain — no separate workflow, no extra token). The run name shows the mode (e.g. *"Changelog — Cloud"*).
 
 - **Automatic (chained):** after a **successful scheduled** snapshot run, it diffs the newest snapshot against the previous one in that mode's `Scheduled` series and writes to `Changelogs/Scheduled`.
-- **Manual dispatch:** pick a `mode` and (for OnPrem, required) two schema files; writes to `Changelogs/OnDemand`.
+- **Manual dispatch:** pick a `mode` and (for OnPrem, required) two schema files; writes to `Changelogs/OnDemand`. A manual **Cloud** run stops there (the page isn't rebuilt, since it's built from `Scheduled` only); manual OnPrem and SprintUpdate runs also rebuild their page.
 
 | Mode | Automatic | Manual dispatch | Changelog → |
 |---|---|---|---|
@@ -70,7 +70,7 @@ No change → nothing is committed; breaking changes are flagged but still commi
 
 Publishing builds one HTML page **per mode** from the committed changelog files, grouped by year (newest first), via [`../Scripts/build-changelog-site.mjs`](../Scripts/build-changelog-site.mjs), committed by [`../Scripts/commitPublished.ps1`](../Scripts/commitPublished.ps1).
 
-- **Automatic:** happens in-chain inside the change-tracker whenever it produces a new changelog.
+- **Automatic:** happens in-chain inside the change-tracker whenever it produces a new changelog (except manual Cloud/Octopart runs, which only write the changelog).
 - **Manual:** [`publish-platform-api-graphql-changelog.yml`](../.github/workflows/publish-platform-api-graphql-changelog.yml) (`workflow_dispatch`) for ad-hoc rebuilds/backfills of a chosen mode.
 
 | Mode | Page built from | Publishes to |

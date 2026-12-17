@@ -23,7 +23,7 @@ on:
         options: [Cloud, Octopart, OnPrem, SprintUpdate]
         default: Cloud
       old_snapshot:
-        description: 'Old (previous) schema file for a manual run — a bare name of a file committed under the mode''s Snapshots/OnDemand folder (e.g. PlatformApi/OnPrem/Snapshots/OnDemand or PlatformApi/SprintUpdate/Snapshots/OnDemand), or a full path. REQUIRED for OnPrem; optional for Cloud/SprintUpdate (blank on a chained run auto-picks the previous snapshot).'
+        description: 'Old (previous) schema file for a manual run — a bare name of a file committed under the mode''s Snapshots/OnDemand folder (e.g. PlatformApi/OnPrem/Snapshots/OnDemand or OctopartApi/Snapshots/OnDemand), or a full path. REQUIRED for OnPrem; optional for Cloud/Octopart/SprintUpdate (blank on a chained run auto-picks the previous snapshot).'
         required: false
         type: string
       new_snapshot:
@@ -49,22 +49,22 @@ env:
 
 jobs:
   track:
-    # Chained runs: only react to a SUCCESSFUL, SCHEDULED snapshot run (Cloud daily or
-    # SprintUpdate fortnightly). On-demand snapshot captures don't trigger a changelog.
+    # Chained runs: only react to a SUCCESSFUL, SCHEDULED snapshot run (Cloud/Octopart
+    # daily or SprintUpdate fortnightly). On-demand snapshot captures don't trigger a changelog.
     # Manual dispatch of this workflow always runs.
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'schedule')
     # Require approval ONLY for a manual SprintUpdate run (protects the published sprint
     # series from unreviewed manual changelogs). Every other trigger — a chained run after
-    # a scheduled snapshot, or a manual Cloud/OnPrem run — evaluates to an empty
+    # a scheduled snapshot, or a manual Cloud/Octopart/OnPrem run — evaluates to an empty
     # environment name, which means no gate. The 'sprint-changelog-approval' environment
     # must exist in repo settings with required reviewers.
     environment: ${{ (github.event_name == 'workflow_dispatch' && inputs.mode == 'SprintUpdate') && 'sprint-changelog-approval' || '' }}
     runs-on: ubuntu-latest
     steps:
       # Resolve mode → the snapshot series to diff and where the changelog goes.
-      # Cloud/SprintUpdate chained runs use the Scheduled series; manual runs use each
+      # Cloud/Octopart/SprintUpdate chained runs use the Scheduled series; manual runs use each
       # mode's on-demand location. OnPrem has no captured snapshots — its two schema
       # files are supplied as inputs (paths).
       - name: Resolve mode & config
@@ -140,14 +140,18 @@ jobs:
           # Folder(s) the published page is built from. SprintUpdate merges Scheduled +
           # OnDemand so an approved manual fallback changelog also appears on the page.
           $pubsrc = if ($mode -eq 'SprintUpdate') { 'PlatformApi/SprintUpdate/Changelogs/Scheduled PlatformApi/SprintUpdate/Changelogs/OnDemand' } else { $log }
+          # A manual Cloud/Octopart run stops at the changelog: its page is built from the
+          # Scheduled series only, so publishing here (from OnDemand) would replace it.
+          $publish = $chained -or ($mode -in 'OnPrem', 'SprintUpdate')
 
-          Write-Host "mode=$mode snap=$snap log=$log pub=$pub pubsrc=$pubsrc includeSummary=$includeSummary"
+          Write-Host "mode=$mode snap=$snap log=$log pub=$pub pubsrc=$pubsrc publish=$publish includeSummary=$includeSummary"
           "## Mode: $mode"       | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
           "mode=$mode"           | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           "snap=$snap"           | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           "log=$log"             | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           "pub=$pub"             | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           "pubsrc=$pubsrc"       | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "publish=$($publish.ToString().ToLower())" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           "includeSummary=$($includeSummary.ToString().ToLower())" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           "ruleSet=$ruleSet"     | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           "boundary=$boundary"   | Out-File -FilePath $env:GITHUB_OUTPUT -Append
@@ -206,12 +210,13 @@ jobs:
 
       # When there was a change, rebuild and commit this mode's web page so publishing
       # happens in-chain without starting a separate workflow run (no extra token).
+      # Skipped for manual Cloud/Octopart runs (see "publish" in Resolve mode & config).
       - name: Build changelog page
-        if: steps.track.outputs.changed == 'true'
+        if: steps.track.outputs.changed == 'true' && steps.cfg.outputs.publish == 'true'
         run: node Scripts/build-changelog-site.mjs "${{ steps.cfg.outputs.mode }}" "${{ steps.cfg.outputs.pub }}" ${{ steps.cfg.outputs.pubsrc }}
 
       - name: Commit published page
-        if: steps.track.outputs.changed == 'true'
+        if: steps.track.outputs.changed == 'true' && steps.cfg.outputs.publish == 'true'
         shell: pwsh
         run: >-
           ./Scripts/commitPublished.ps1
