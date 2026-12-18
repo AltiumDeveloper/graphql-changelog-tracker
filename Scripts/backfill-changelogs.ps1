@@ -4,7 +4,13 @@
 
 param(
     [string]$SnapshotDir  = (Join-Path $PSScriptRoot "../PlatformApi/Cloud/Snapshots/Scheduled"),
-    [string]$ChangelogDir = (Join-Path $PSScriptRoot "../PlatformApi/Cloud/Changelogs/Scheduled")
+    [string]$ChangelogDir = (Join-Path $PSScriptRoot "../PlatformApi/Cloud/Changelogs/Scheduled"),
+    # Bounded-context rule set passed to generateSchemaDiff.ps1 (PlatformApi | Octopart).
+    [ValidateSet('PlatformApi', 'Octopart')]
+    [string]$RuleSet      = 'PlatformApi',
+    # Snapshot date whose pair is skipped because the two snapshots come from different
+    # sources (backfill → live switch). Defaults to the Cloud boundary; '' = skip nothing.
+    [string]$SourceBoundaryDate = '2026-09-24'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -26,15 +32,18 @@ $skipped   = 0
 # The snapshot at 2026-09-17 (backfill source: fusion-gateway test file) and
 # 2026-09-24 (live source: running gateway) come from different sources. Diffing
 # them produces ~395 spurious directive changes. Skip that boundary pair.
-$sourceBoundaryDate = '2026-09-24'
+# (The -SourceBoundaryDate default; other series pass their own date.)
+$sourceBoundaryDate = $SourceBoundaryDate
 
 for ($i = 1; $i -lt $snapshots.Count; $i++) {
     $old = $snapshots[$i - 1]
     $new = $snapshots[$i]
 
     $newDate = if ($new.Name -match '(\d{4}-\d{2}-\d{2})') { $Matches[1] } else { continue }
+    $oldDate = if ($old.Name -match '(\d{4}-\d{2}-\d{2})') { $Matches[1] } else { continue }
 
-    if ($newDate -eq $sourceBoundaryDate) {
+    # Never diff across the boundary (old snapshot before it, new one on or after it).
+    if ($sourceBoundaryDate -and $oldDate -lt $sourceBoundaryDate -and $newDate -ge $sourceBoundaryDate) {
         Write-Host "  skip  $newDate (source boundary — backfill/live switch)"
         $skipped++
         continue
@@ -52,7 +61,8 @@ for ($i = 1; $i -lt $snapshots.Count; $i++) {
         -OldSchema     $old.FullName `
         -NewSchema     $new.FullName `
         -OutputFile    $changelogPath `
-        -IncludeSummary $false | Out-Null
+        -IncludeSummary $false `
+        -RuleSet       $RuleSet | Out-Null
     $diffExit = $LASTEXITCODE
     if ($diffExit -eq 3) {
         Write-Host "  no-change $newDate (skipped)"
