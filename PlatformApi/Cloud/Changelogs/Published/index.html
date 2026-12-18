@@ -72,6 +72,149 @@
   <main><div class="wrap">
       <section class="year" id="year-2026">
         
+        <article class="entry" id="entry-2026-12-18">
+          <details open class="entry-d">
+            <summary><h3><a href="#entry-2026-12-18">18-Dec-2026</a></h3></summary>
+            <details open class="sect-d"><summary><h4>⚠️ Dangerous Changes (3)</h4></summary>
+<details open class="ctx-d"><summary><h5>Common</h5></summary>
+<details open class="kind-d"><summary><h6>✏️ Mutation</h6></summary>
+<ul>
+<li><span class="bc">Δ</span> <span>Directive <code>authorize</code> was added to object <code>Mutation</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Fields</h6></summary>
+<ul>
+<li><span class="br">−</span> <span>Argument <code>url</code> was removed from <code>@specifiedBy</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>specifiedBy</code> was added to scalar <code>Long</code></span></li>
+</ul>
+<hr>
+</details></details></details><details open class="sect-d"><summary><h4>✅ Non-Breaking Changes (108)</h4></summary>
+<details open class="ctx-d"><summary><h5>Platform</h5></summary>
+<details open class="kind-d"><summary><h6>✏️ Mutation</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Field <code>platformWorkspaceAISettingsConnectionTest</code> was added to object type <code>Mutation</code></span></li>
+<li><span class="ba">+</span> <span>Argument <code>input: PlatformWorkspaceAISettingsConnectionTestInput!</code> added to <code>Mutation.platformWorkspaceAISettingsConnectionTest</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>platformWorkspaceAISettingsUpdate</code> was added to object type <code>Mutation</code></span></li>
+<li><span class="ba">+</span> <span>Argument <code>input: PlatformWorkspaceAISettingsUpdateInput!</code> added to <code>Mutation.platformWorkspaceAISettingsUpdate</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Types</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Type <code>PlatformWorkspaceAIProviderSettings</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>PlatformWorkspaceAIProviderSettings</code> has description &#39;The stored settings of a provider that takes the workspace`s own API key.`</span></li>
+<li><span class="ba">+</span> <span>Type <code>PlatformWorkspaceAISettings</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>PlatformWorkspaceAISettings</code> has description <code>The AI agent settings of a workspace.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>PlatformWorkspaceAISettingsApiKeyInvalidError</code> was added</span></li>
+<li><span class="bc">Δ</span> <span><code>PlatformWorkspaceAISettingsApiKeyInvalidError</code> object implements <code>Error</code> interface</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>PlatformWorkspaceAISettingsApiKeyInvalidError</code> has description <code>The API key contains characters other than visible ASCII.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>PlatformWorkspaceAISettingsApiKeyRejectedError</code> was added</span></li>
+<li><span class="bc">Δ</span> <span><code>PlatformWorkspaceAISettingsApiKeyRejectedError</code> object implements <code>Error</code> interface</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>PlatformWorkspaceAISettingsApiKeyRejectedError</code> has description <code>The provider rejected the API key.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>PlatformWorkspaceAISettingsApiKeyRequiredError</code> was added</span></li>
+<li><span class="bc">Δ</span> <span><code>PlatformWorkspaceAISettingsApiKeyRequiredError</code> object implements <code>Error</code> interface</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>PlatformWorkspaceAISettingsApiKeyRequiredError</code> has description <code>An API key is required: none is stored, or the endpoint changed.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>PlatformWorkspaceAISettingsConflictError</code> was added</span></li>
+<li><span class="bc">Δ</span> <span><code>PlatformWorkspaceAISettingsConflictError</code> object implements <code>Error</code> interface</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>PlatformWorkspaceAISettingsConflictError</code> has description <code>The stored key or endpoint was changed by someone else while the update was being checked.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>PlatformWorkspaceAISettingsConnectionTestPayload</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>PlatformWorkspaceAISettingsConnectionTestPayload</code> has description <code>The result of testing the connection with an AI provider.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>PlatformWorkspaceAISettingsEndpointInvalidError</code> was added</span></li>
+<li><span class="bc">Δ</span> <span><code>PlatformWorkspaceAISettingsEndpointInvalidError</code> object implements <code>Error</code> interface</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>PlatformWorkspaceAISettingsEndpointInvalidError</code> has description <code>The endpoint is not an HTTPS URL on the default port without credentials, query or fragment.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>PlatformWorkspaceAISettingsEndpointNotAllowedError</code> was added</span></li>
+<li><span class="bc">Δ</span> <span><code>PlatformWorkspaceAISettingsEndpointNotAllowedError</code> object implements <code>Error</code> interface</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>PlatformWorkspaceAISettingsEndpointNotAllowedError</code> has description <code>The endpoint host is not on a globally reachable address.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>PlatformWorkspaceAISettingsProviderInvalidError</code> was added</span></li>
+<li><span class="bc">Δ</span> <span><code>PlatformWorkspaceAISettingsProviderInvalidError</code> object implements <code>Error</code> interface</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>PlatformWorkspaceAISettingsProviderInvalidError</code> has description <code>The provider is not one of &quot;BEDROCK&quot;, &quot;ANTHROPIC&quot; or &quot;OPEN_AI&quot;.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>PlatformWorkspaceAISettingsProviderNotTestableError</code> was added</span></li>
+<li><span class="bc">Δ</span> <span><code>PlatformWorkspaceAISettingsProviderNotTestableError</code> object implements <code>Error</code> interface</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>PlatformWorkspaceAISettingsProviderNotTestableError</code> has description <code>The provider has no workspace key or endpoint to test: &quot;BEDROCK&quot; runs on models Altium provides.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>PlatformWorkspaceAISettingsProviderRequiredError</code> was added</span></li>
+<li><span class="bc">Δ</span> <span><code>PlatformWorkspaceAISettingsProviderRequiredError</code> object implements <code>Error</code> interface</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>PlatformWorkspaceAISettingsProviderRequiredError</code> has description <code>A provider is required when AI agents are turned on.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>PlatformWorkspaceAISettingsProviderUnreachableError</code> was added</span></li>
+<li><span class="bc">Δ</span> <span><code>PlatformWorkspaceAISettingsProviderUnreachableError</code> object implements <code>Error</code> interface</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>PlatformWorkspaceAISettingsProviderUnreachableError</code> has description <code>The provider could not be reached to check the API key.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>PlatformWorkspaceAISettingsUpdatePayload</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>PlatformWorkspaceAISettingsUpdatePayload</code> has description <code>The result of updating the AI agent settings of the workspace.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>PlatformWorkspaceAIUsage</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>PlatformWorkspaceAIUsage</code> has description <code>The AI usage of a workspace in a month.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>PlatformWorkspaceQueries</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>PlatformWorkspaceQueries</code> has description <code>The queries about the workspace the access token is for.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>PlatformWorkspaceAISettingsConnectionTestError</code> was added</span></li>
+<li><span class="ba">+</span> <span>Member <code>PlatformWorkspaceAISettingsProviderInvalidError</code> was added to Union type <code>PlatformWorkspaceAISettingsConnectionTestError</code></span></li>
+<li><span class="ba">+</span> <span>Member <code>PlatformWorkspaceAISettingsProviderNotTestableError</code> was added to Union type <code>PlatformWorkspaceAISettingsConnectionTestError</code></span></li>
+<li><span class="ba">+</span> <span>Member <code>PlatformWorkspaceAISettingsApiKeyRequiredError</code> was added to Union type <code>PlatformWorkspaceAISettingsConnectionTestError</code></span></li>
+<li><span class="ba">+</span> <span>Member <code>PlatformWorkspaceAISettingsApiKeyInvalidError</code> was added to Union type <code>PlatformWorkspaceAISettingsConnectionTestError</code></span></li>
+<li><span class="ba">+</span> <span>Member <code>PlatformWorkspaceAISettingsApiKeyRejectedError</code> was added to Union type <code>PlatformWorkspaceAISettingsConnectionTestError</code></span></li>
+<li><span class="ba">+</span> <span>Member <code>PlatformWorkspaceAISettingsEndpointInvalidError</code> was added to Union type <code>PlatformWorkspaceAISettingsConnectionTestError</code></span></li>
+<li><span class="ba">+</span> <span>Member <code>PlatformWorkspaceAISettingsEndpointNotAllowedError</code> was added to Union type <code>PlatformWorkspaceAISettingsConnectionTestError</code></span></li>
+<li><span class="ba">+</span> <span>Member <code>PlatformWorkspaceAISettingsProviderUnreachableError</code> was added to Union type <code>PlatformWorkspaceAISettingsConnectionTestError</code></span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>PlatformWorkspaceAISettingsConnectionTestError</code> has description <code>A reason the connection test with the provider failed. The client shows its own localized text for each error type.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>PlatformWorkspaceAISettingsUpdateError</code> was added</span></li>
+<li><span class="ba">+</span> <span>Member <code>PlatformWorkspaceAISettingsProviderRequiredError</code> was added to Union type <code>PlatformWorkspaceAISettingsUpdateError</code></span></li>
+<li><span class="ba">+</span> <span>Member <code>PlatformWorkspaceAISettingsProviderInvalidError</code> was added to Union type <code>PlatformWorkspaceAISettingsUpdateError</code></span></li>
+<li><span class="ba">+</span> <span>Member <code>PlatformWorkspaceAISettingsApiKeyRequiredError</code> was added to Union type <code>PlatformWorkspaceAISettingsUpdateError</code></span></li>
+<li><span class="ba">+</span> <span>Member <code>PlatformWorkspaceAISettingsApiKeyInvalidError</code> was added to Union type <code>PlatformWorkspaceAISettingsUpdateError</code></span></li>
+<li><span class="ba">+</span> <span>Member <code>PlatformWorkspaceAISettingsApiKeyRejectedError</code> was added to Union type <code>PlatformWorkspaceAISettingsUpdateError</code></span></li>
+<li><span class="ba">+</span> <span>Member <code>PlatformWorkspaceAISettingsEndpointInvalidError</code> was added to Union type <code>PlatformWorkspaceAISettingsUpdateError</code></span></li>
+<li><span class="ba">+</span> <span>Member <code>PlatformWorkspaceAISettingsEndpointNotAllowedError</code> was added to Union type <code>PlatformWorkspaceAISettingsUpdateError</code></span></li>
+<li><span class="ba">+</span> <span>Member <code>PlatformWorkspaceAISettingsProviderUnreachableError</code> was added to Union type <code>PlatformWorkspaceAISettingsUpdateError</code></span></li>
+<li><span class="ba">+</span> <span>Member <code>PlatformWorkspaceAISettingsConflictError</code> was added to Union type <code>PlatformWorkspaceAISettingsUpdateError</code></span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>PlatformWorkspaceAISettingsUpdateError</code> has description <code>A reason the AI agent settings were not saved. The client shows its own localized text for each error type.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>PlatformWorkspaceAISettingsConnectionTestInput</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>PlatformWorkspaceAISettingsConnectionTestInput</code> has description <code>The provider key and endpoint to test, as they would be saved.</code></span></li>
+<li><span class="ba">+</span> <span>Type <code>PlatformWorkspaceAISettingsUpdateInput</code> was added</span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>PlatformWorkspaceAISettingsUpdateInput</code> has description <code>The new AI agent settings of the workspace.</code></span></li>
+<li><span class="bc">Δ</span> <span>Object type <code>PlatformQueries</code> has description <code>The queries of the platform bounded context.</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Arguments</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Argument <code>month: String!</code> added to <code>PlatformWorkspaceQueries.aiUsage</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Fields</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Field <code>endpoint</code> was added to object type <code>PlatformWorkspaceAIProviderSettings</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>hasApiKey</code> was added to object type <code>PlatformWorkspaceAIProviderSettings</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>anthropic</code> was added to object type <code>PlatformWorkspaceAISettings</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>isEnabled</code> was added to object type <code>PlatformWorkspaceAISettings</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>openAI</code> was added to object type <code>PlatformWorkspaceAISettings</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>provider</code> was added to object type <code>PlatformWorkspaceAISettings</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>message</code> was added to object type <code>PlatformWorkspaceAISettingsApiKeyInvalidError</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>message</code> was added to object type <code>PlatformWorkspaceAISettingsApiKeyRejectedError</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>message</code> was added to object type <code>PlatformWorkspaceAISettingsApiKeyRequiredError</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>message</code> was added to object type <code>PlatformWorkspaceAISettingsConflictError</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>errors</code> was added to object type <code>PlatformWorkspaceAISettingsConnectionTestPayload</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>isSuccessful</code> was added to object type <code>PlatformWorkspaceAISettingsConnectionTestPayload</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>message</code> was added to object type <code>PlatformWorkspaceAISettingsEndpointInvalidError</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>message</code> was added to object type <code>PlatformWorkspaceAISettingsEndpointNotAllowedError</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>message</code> was added to object type <code>PlatformWorkspaceAISettingsProviderInvalidError</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>message</code> was added to object type <code>PlatformWorkspaceAISettingsProviderNotTestableError</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>message</code> was added to object type <code>PlatformWorkspaceAISettingsProviderRequiredError</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>message</code> was added to object type <code>PlatformWorkspaceAISettingsProviderUnreachableError</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>errors</code> was added to object type <code>PlatformWorkspaceAISettingsUpdatePayload</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>settings</code> was added to object type <code>PlatformWorkspaceAISettingsUpdatePayload</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>dataUpToDate</code> was added to object type <code>PlatformWorkspaceAIUsage</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>month</code> was added to object type <code>PlatformWorkspaceAIUsage</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>tokensUsed</code> was added to object type <code>PlatformWorkspaceAIUsage</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>aiSettings</code> was added to object type <code>PlatformWorkspaceQueries</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>authorize</code> was added to <code>PlatformWorkspaceQueries.aiSettings</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>aiUsage</code> was added to object type <code>PlatformWorkspaceQueries</code></span></li>
+<li><span class="bc">Δ</span> <span>Directive <code>authorize</code> was added to <code>PlatformWorkspaceQueries.aiUsage</code></span></li>
+<li><span class="ba">+</span> <span>Field <code>workspace</code> was added to object type <code>PlatformQueries</code></span></li>
+</ul>
+</details><details open class="kind-d"><summary><h6>Input / Payload</h6></summary>
+<ul>
+<li><span class="ba">+</span> <span>Input field <code>apiKey</code> of type <code>String</code> was added to input object type <code>PlatformWorkspaceAISettingsConnectionTestInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>endpoint</code> of type <code>String</code> was added to input object type <code>PlatformWorkspaceAISettingsConnectionTestInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>provider</code> of type <code>String!</code> was added to input object type <code>PlatformWorkspaceAISettingsConnectionTestInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>apiKey</code> of type <code>String</code> was added to input object type <code>PlatformWorkspaceAISettingsUpdateInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>endpoint</code> of type <code>String</code> was added to input object type <code>PlatformWorkspaceAISettingsUpdateInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>isEnabled</code> of type <code>Boolean!</code> was added to input object type <code>PlatformWorkspaceAISettingsUpdateInput</code></span></li>
+<li><span class="ba">+</span> <span>Input field <code>provider</code> of type <code>String</code> was added to input object type <code>PlatformWorkspaceAISettingsUpdateInput</code></span></li>
+</ul>
+</details></details></details>
+          </details>
+        </article>
         <article class="entry" id="entry-2026-12-17">
           <details open class="entry-d">
             <summary><h3><a href="#entry-2026-12-17">17-Dec-2026</a></h3></summary>
